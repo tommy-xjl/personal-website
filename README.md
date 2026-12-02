@@ -1,75 +1,111 @@
-# React + TypeScript + Vite
+# Personal Website — Jialiang Xie
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A personal portfolio and digital space for exploring the intersection of computation, physics, and engineering.
 
-Currently, two official plugins are available:
+## Overview
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+This repository contains the source code for the personal website of Jialiang Xie. The website is designed to communicate academic interests, research, engineering experience, and independent projects, with an emphasis on computational physics, physical AI, robotics, and intelligent physical systems.
 
-## React Compiler
+The project also provides a foundation for exploring modern software engineering and DevOps practices through the development and maintenance of a real-world web application.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Purpose and Scope
 
-## Expanding the ESLint configuration
+The website is intended to serve as a long-term platform for professional and academic identity, technical project case studies, research communication, scientific visualization, interactive experiments, and personal exploration.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Its content and capabilities are designed to evolve without requiring fundamental changes to the underlying architecture.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Design Philosophy
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+The visual identity combines scientific curiosity with editorial clarity. Immersive scientific imagery, expressive typography, restrained motion, and responsive composition support a coherent experience across devices.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+The design prioritizes readability, accessibility, meaningful interaction, and authentic presentation of technical work over unnecessary visual complexity.
 
+## Technical Foundation
+
+| Technology | Purpose |
+| --- | --- |
+| React | Component-based user interfaces |
+| TypeScript | Type-safe application development |
+| Vite | Development tooling and production builds |
+| Tailwind CSS and CSS | Styling, design tokens, and responsive layouts |
+| ESLint | Static code analysis |
+| Git and GitHub | Version control and development workflow |
+
+## Engineering Principles
+
+- **Modularity:** Separate presentation, application behavior, content, and configuration into cohesive, reusable modules.
+- **Maintainability:** Prefer explicit interfaces, centralized design tokens, and documented architectural decisions.
+- **Accessibility:** Support semantic markup, keyboard interaction, readable contrast, and reduced-motion preferences.
+- **Responsiveness:** Adapt layouts and interactions to different viewport sizes and input methods.
+- **Quality and reliability:** Use appropriate static analysis, testing, code review, and automated delivery practices as defined in the project documentation.
+- **Privacy and integrity:** Protect confidential information, respect third-party rights, and present personal and research content accurately.
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js compatible with the dependencies declared in `package.json`
+- npm
+- Git
+
+### Installation
+
+```bash
+git clone https://github.com/tommy-xjl/personal-website.git
+cd personal-website
+npm ci
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+### Local Development
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm run dev
 ```
+
+Open the local URL printed by the development server.
+
+### Code Quality
+
+```bash
+npm run lint
+```
+
+Refer to `package.json` and the project documentation for additional validation commands.
+
+### Production Build
+
+```bash
+npm run build
+npm run preview
+```
+
+The preview command serves the production build locally for verification.
+
+## Development Workflow
+
+The project follows GitHub Flow. Changes are scoped through issues, implemented on dedicated branches, validated locally, and submitted through pull requests for review before integration into the main branch.
+
+Development conventions, quality requirements, and deployment decisions are maintained in the project documentation. GitHub Issues and pull requests provide the authoritative record of development progress.
+
+## Documentation
+
+| Document | Purpose |
+| --- | --- |
+| [Architecture](docs/architecture.md) | Technical architecture and engineering decisions |
+| [Design](docs/design.md) | Visual identity, interaction, and responsive design principles |
+| [Product](docs/product.md) | Product scope and functional requirements |
+| [Agent Guidelines](AGENTS.md) | Development conventions and AI-assisted engineering guidelines |
+
+## License
+
+The original software source code in this repository is licensed under the [MIT License](LICENSE), unless otherwise indicated.
+
+Personal photographs, résumé content, biographical materials, original research content, and other non-software personal materials are excluded from this grant unless explicitly licensed otherwise. All rights are reserved in such original personal materials.
+
+Third-party software, fonts, images, and other assets remain subject to their respective licenses and copyright notices.
+
+## Author
+
+**Jialiang Xie**
+
+[GitHub](https://github.com/tommy-xjl)
