@@ -1,6 +1,8 @@
 # Visual & Interaction Design Specification
 
-> **Document Status:** Authoritative design specification for the personal portfolio website. This document defines the approved aesthetic direction, design tokens, interaction exploration library, and architectural modularity guidelines. **Features described in this document represent the target design system and are not yet implemented in the live application codebase** unless explicitly implemented in subsequent engineering tasks.
+> **Document Status:** Authoritative design specification for the personal portfolio website.
+> - **Implemented Baseline (GitHub Issue #1 on `feature/hero-section`):** Centralized Concept C + Iteration 03 design tokens (`src/theme/tokens.css`, `src/index.css`), shared fluid `.layout-frame` and `clamp()` typography, floating transparent section-aware `Header` (`src/components/layout/Header.tsx`), immersive dark Concept C `Hero` (`src/components/hero/Hero.tsx`, `src/components/hero/HeroSceneVisual.tsx`) matching Reference P2 with four switchable scenes, and the `#F7FAF8` `01 / SELECTED WORK` transition shell.
+> - **Planned (Not Yet Implemented):** Interactive Light/Dark `ThemeProvider` toggle, full Education/Experience/Projects/About/Contact sections, independent `ProjectDetailPage` layouts, P1 scroll storytelling and scroll-responsive scientific backgrounds, and P2 interactive simulations, publications, and technical articles.
 
 ## 1. Purpose & Relationship to Project Docs
 
@@ -26,15 +28,20 @@ The website follows a **Scientific Editorial Storytelling** philosophy tailored 
 - **Google Editorial Reference:** Use **Google Labs, Google DeepMind, Google Research, and Google Design** as benchmarks for visual storytelling, restrained choreography, interaction polish, and modern editorial typography.
 - **Preferred Baseline:** Use **V2 — Google-Inspired Immersive** as the primary starting point, blending **V1's** academic credibility and **V3's** scroll storytelling.
 
-### Visual Requirements & Explicit Anti-Patterns
-- **Warm, Subtly Tinted Surfaces:** Use warm laboratory alabaster (`#F7FAF8`) as the primary Light Mode canvas rather than stark `#FFFFFF`, reserving pure white (`#FFFFFF`) for elevated figure plates or primary cards.
-- **Intentional Light & Dark Themes:** Both Light and Dark modes must be deliberately composed rather than mechanically inverted.
-- **Editorial Clarity & Whitespace:** Strong typographic hierarchy, scannable rhythm, and generous, purposeful whitespace.
-- **Credible Without Feeling Corporate:** Human, curious, and intellectually rigorous without looking like a corporate brochure or sterile enterprise site.
+### Hero Composition Direction (Approved Visual Target: Reference P2)
+- **Primary Visual Reference:** **Reference P2** (the approved Google Labs-inspired dark-green immersive Hero transitioning into the Concept C light `#F7FAF8` Selected Work section) is the primary visual target for Hero proportions, typography hierarchy, integrated header, dot-matrix texture, scientific geometry, and bottom scene indicators.
+- **Floating Transparent Adaptive Header:** Fixed at the top of the viewport (`position: fixed`, `z-index: 40`) with a completely transparent background (`bg-transparent`)—no solid bar, translucent panel, backdrop blur, bottom border, shadow, or Contact pill button. Navigation text and controls remain fully opaque (`opacity: 1`) and adapt smoothly via section-aware detection (`data-header-tone="dark" | "light"` using `IntersectionObserver` + scroll/resize sync, honoring `prefers-reduced-motion`) between light foreground colors over dark sections and dark foreground colors over light sections.
+- **Full-Width Immersive Stage:** Occupies ~82–88% of initial viewport height so the opening Hero and the `01 / SELECTED WORK` / `From curiosity to discovery.` transition below appear cleanly on desktop.
+- **Left-Aligned Foreground Typography:** Two-line expressive editorial serif `Jialiang` / `Xie.` (`~88–120px` responsive desktop scale, `~0.92–0.96` tight line-height) beneath a small uppercase `COMPUTER SCIENCE & PHYSICS · UBC` label in muted scientific teal, followed by the concise single-sentence introduction and a single warm off-white `Explore my work` pill button. Keep degree titles, expected graduation dates, bio paragraphs, and research-interest badges out of the Hero.
+- **Continuous Dark-Green Depth & Dot Matrix:** Rich Concept C dark-green gradient (`#101414`, `#173532`, `#466460`, `#80D5CB`, `#FFB598`) with visible green depth across both halves (never crushing the left half to flat black), overlaid by an evenly distributed `~14–18px` scientific dot-matrix texture (`#80D5CB`) spanning both Header and Hero.
+- **Right-Half Geometric Artwork & Minimal Controls:** Multi-ellipse overlapping spherical geometry with subtle dotted outer circular boundary (`#80D5CB`) and a muted terracotta wave (`#FFB598`) beneath, paired with four minimal bottom-centered circular scene indicators (`Physics`, `Engineering`, `Computation`, `Exploration`) without a bottom caption strip.
 - **Anti-Patterns (Explicitly Avoid):**
+  - Traditional resume-style two-column Hero layouts
+  - Small framed or bordered scientific illustration cards as the dominant Hero visual
   - Generic developer portfolio templates and boilerplate hero cards
   - Dashboard-style interfaces (KPI widgets, dense sidebar chrome, metric walls)
   - Unconventional "scientific" navigation that breaks standard usability expectations
+  - Excessive badges, borders, and technical labels crowding the Hero
   - Scroll hijacking or forced scroll locking
   - Random decorative particle effects, excessive animation, or visual clutter
   - Misleading or exaggerated scientific visualizations/claims
@@ -43,7 +50,9 @@ The website follows a **Scientific Editorial Storytelling** philosophy tailored 
 
 ## 3. Color System & Theme Specification
 
-All color tokens below are extracted directly from the approved **Concept C** (`concept_c_interactive_physics_experience.md`) and **Iteration 03** (`iteration_03_google_inspired_scientific_concept_c_a.md`) specifications.
+`docs/design-references/concept_c_interactive_physics_experience.md` is the **canonical foundational color reference** for the website's visual identity. This specification (`docs/design.md`) remains the authoritative specification for the hybrid design direction—combining Concept C's exact color tokens with Concept A's academic credibility, V2's Google-inspired immersive composition, and the editorial serif typography pairing (`Newsreader`, `Manrope`, `JetBrains Mono`).
+
+All color tokens below are extracted directly from **Concept C** (`concept_c_interactive_physics_experience.md`) and **Iteration 03** (`iteration_03_google_inspired_scientific_concept_c_a.md`).
 
 ### Light Mode Tokens (Concept C Preserved)
 
@@ -73,9 +82,15 @@ All color tokens below are extracted directly from the approved **Concept C** (`
 | `error` | `#BA1A1A` | Error states (where applicable) |
 | `on-error` | `#FFFFFF` | Text/icons on `error` |
 
-#### Optional Concept C Dark Stage Tokens (For Dark Embedded Visual Stages)
-Extracted from `concept_c_interactive_physics_experience.md`:
-- `lab-surface`: `#101414` | `on-lab-surface`: `#E0E3E1` | `lab-accent`: `#80D5CB` | `lab-trajectory`: `#FFB598`
+#### Concept C Dark Stage & Immersive Hero Gradient Tokens
+Extracted directly from `concept_c_interactive_physics_experience.md`:
+- `lab-surface`: `#101414` — Primary dark Hero canvas and directional text-legibility scrim
+- `on-secondary-container`: `#173532` — Deep laboratory teal midtone for the immersive Hero gradient
+- `secondary`: `#466460` — Atmospheric teal lift and subtle structural hairlines
+- `lab-accent`: `#80D5CB` — Luminous teal highlights, primary dark-stage CTA fill, and optical wave/field accents
+- `lab-trajectory`: `#FFB598` — Warm terracotta accents for trajectory curves and scene category labels
+- `on-lab-surface`: `#E0E3E1` — Crisp light ink on the dark Hero stage
+- **Light Editorial Transition:** Light editorial sections directly below the dark Hero return to Concept C's original `surface` (`#F7FAF8`).
 
 ### Dark Mode Tokens (Iteration 03 Obsidian-Teal Companion)
 
@@ -134,9 +149,11 @@ Extracted from `concept_c_interactive_physics_experience.md`:
 
 ## 5. Layout, Spacing, Elevation & Shape
 
-- **Grid & Container:** Centered editorial container (baseline max-width `1280px`) with generous whitespace and responsive margins across mobile, tablet, and desktop.
-- **Navigation:** Conventional, predictable top navigation (no experimental navigation puzzles), collapsing cleanly into an accessible mobile menu on narrow screens.
-- **Spacing Scale (Baseline):** `4px` (`xs`), `8px` (`sm`), `16px` (`md`), `24px` (`lg`), `32px` (`xl`), `48px` (`2xl`), `64px` (`3xl`).
+- **Shared Fluid Alignment Frame (`.layout-frame`):** Header, Hero foreground content, Selected Work, About, and Contact share a single centralized container (`max-width: var(--layout-max-width)` at `136rem` / `2176px`) with fluid horizontal gutters (`--layout-gutter: clamp(1.25rem, 4.5vw, 5.5rem)`). This avoids overly narrow desktop centering on `1440px`–`2560px` displays while keeping long-form reading paragraphs constrained (`~38ch–60ch`).
+- **Fluid Responsive Typography & Height:** Hero display typography (`--text-hero-display: clamp(3.25rem, min(2rem + 5.6vw, 12svh), 8.25rem)`) and Hero minimum height (`--hero-min-height: clamp(31rem, 84svh, 64rem)`) scale smoothly against both viewport width and `svh` height, expanding naturally when content requires more room without clipping on short laptops (`1280×720`) or tiny viewports (`320×568`).
+- **Independent Scientific Artwork Scaling:** The Hero visual extends edge-to-edge across the full viewport width while the right-hand geometric artwork scales fluidly on wide displays and progressively softens into an atmospheric background layer on narrower screens without obscuring text or causing horizontal overflow.
+- **Navigation & Anchor Offset:** Conventional horizontal navigation (`About`, `Projects`, `Contact`) with fluid link spacing across desktop, tablet, and standard phones (`>= 380px`), switching to a compact, keyboard-accessible mobile drawer only on very narrow screens (`< 380px`) rather than prematurely collapsing on standard mobile or tablet screens. Apply `scroll-padding-top: var(--header-offset)` on `html` so anchor navigation never hides section headings beneath the fixed Header.
+- **Spacing Scale (Baseline):** `4px` (`xs`), `8px` (`sm`), `16px` (`md`), `24px` (`lg`), `32px` (`xl`), `48px` (`2xl`), `64px` (`3xl`), plus fluid vertical section rhythm (`--section-py: clamp(3.25rem, 6.5svh, 5.75rem)`).
 - **Elevation & Depth:** Prefer clean tonal surface stepping (`surface` → `surface-container-low` → `surface-container-lowest`) and `1px` `outline-variant` hairlines over heavy drop shadows or glassmorphism.
 - **Radii (Baseline):** `0px` (`none`), `4px` (`sm`), `8px` (`DEFAULT`), `12px` (`md`), `16px` (`lg`), `9999px` (`full` pills for primary CTAs and Hero scene switchers).
 
@@ -144,14 +161,20 @@ Extracted from `concept_c_interactive_physics_experience.md`:
 
 ## 6. Hero Section Specification
 
-- **Role:** Large, immersive Hero section establishing identity, UBC CS & Physics academic positioning, and primary pathways to Projects and Contact/Resume.
-- **Switchable Scientific Scenes:** Support interactive switching across three thematic visual scenes representing core interdisciplinary pillars:
-  1. **Physics**
-  2. **Engineering**
-  3. **Computation**
-- **Controls & Transitions:** Provide intuitive, keyboard- and touch-accessible scene navigation with refined transitions between scenes.
-- **Legibility Guardrail:** Foreground typography, academic identity, and action buttons must maintain strong contrast across every scene in both Light and Dark modes.
-- **Modularity:** The Hero must remain independently replaceable without requiring rewrites to the rest of the homepage or project data.
+- **Approved Visual Target:** Matches **Reference P2**—a full-width immersive dark-green Hero occupying roughly **82–90% of the initial viewport height**, seamlessly integrated with a transparent top Header and transitioning into the `#F7FAF8` (`01 / SELECTED WORK` · `From curiosity to discovery.`) editorial section below.
+- **Header Integration:** Fixed floating transparent overlay (`Jialiang Xie` left; `About`, `Projects`, `Contact` text links right) sitting directly over the dark-green Hero gradient and dot-matrix texture with `opacity: 1` foreground text—no white bar, no backdrop blur, no bottom border, no shadow, and no Contact pill button. Transitions cleanly to dark foreground ink (`#181C1C`) when scrolling over `#F7FAF8` sections below.
+- **Typography Hierarchy (P2):**
+  - Eyebrow: `COMPUTER SCIENCE & PHYSICS · UBC` (small uppercase monospace in muted scientific teal)
+  - Primary Headline: `Jialiang` / `Xie.` (two-line editorial serif at `~88–120px` responsive desktop scale, tight `~0.94` line-height, warm off-white `#F7FAF8`)
+  - Concise Introduction: `Exploring the physical world through computation, physics, and engineering.`
+  - Primary CTA: Single warm off-white `#F7FAF8` pill button (`Explore my work`) with dark green `#173532` text navigating to `#projects`.
+  - Excluded from Hero (preserved in profile data for future About/Education sections): expected graduation date, long degree title, bio paragraphs, and research-interest badges.
+- **Gradient, Dot Matrix & Scientific Artwork:**
+  - Rich Concept C dark-green gradient (`#101414`, `#173532`, `#466460`) with visible green depth across both left and right halves (Hero stays dark even in global Light Mode).
+  - Full-surface `14–18px` dot-matrix texture (`#80D5CB` at low opacity) covering Header and Hero evenly.
+  - Right-half decorative scientific geometry (overlapping translucent `#80D5CB` elliptical curves forming a spherical cage, subtle dotted circular boundary, and a muted `#FFB598` terracotta wave beneath; repositioned on mobile so foreground text stays legible).
+- **Data-Driven Switchable Visual Scenes & Controls:** Supports `Physics`, `Engineering`, `Computation`, and `Exploration` via four minimal, bottom-centered circular carousel indicators (off-white active dot, muted translucent teal inactive dots; keyboard-accessible; no bottom caption bar). Scenes support optional approved photography (`imageSrc`) or lightweight SVG geometric artwork.
+- **Modularity:** The Header, Hero, scientific artwork, and scene data remain independently replaceable without altering downstream page sections.
 
 ---
 
@@ -228,8 +251,8 @@ The five interaction studies defined in Iteration 03 serve as an **exploration l
 
 | Category | Items |
 | --- | --- |
-| **1. Approved Design Principles** | • *Scientific Editorial Storytelling* philosophy combining Concept C's warmth/palette with Concept A's academic credibility.<br>• Warm, subtly tinted backgrounds (`#F7FAF8` light / `#0E1514` dark) rather than plain flat white.<br>• Preserving Concept C's original teal + terracotta + alabaster palette.<br>• Intentional Light and Dark modes.<br>• Conventional, accessible navigation (no dashboard UI or unconventional navigation).<br>• Native browser scrolling preserved (no scroll hijacking).<br>• Generous whitespace, strong editorial typography, no generic developer templates or corporate tone.<br>• Honest, non-misleading scientific visuals; no random particles or excessive animation.<br>• Independent maintainability across Hero, background, theme, motion, content, and project pages via centralized tokens. |
+| **1. Approved Design Principles** | • **Reference P2** as the approved primary visual target for the Hero composition, integrated transparent dark Header, two-line `Jialiang / Xie.` hierarchy, full-surface dot matrix, spherical multi-ellipse + terracotta wave artwork, bottom-centered dot indicators, and `#F7FAF8` Selected Work transition.<br>• *Scientific Editorial Storytelling* philosophy combining Concept C's warmth/palette with Concept A's academic credibility.<br>• Concept C's canonical colors (`#101414`, `#173532`, `#466460`, `#80D5CB`, `#FFB598`, `#F7FAF8`, `#E0E3E1`) with the Hero remaining dark-green in global Light Mode and light editorial sections returning to `#F7FAF8`.<br>• Intentional Light and Dark modes.<br>• Conventional, accessible navigation (no dashboard UI or unconventional navigation).<br>• Native browser scrolling preserved (no scroll hijacking).<br>• Honest, non-misleading visuals; no random particles, no fabricated photos, and no excessive animation.<br>• Independent maintainability across Header, Hero, artwork, background, theme, motion, content, and project pages via centralized tokens. |
 | **2. Preferred Starting Points** | • **V2 — Google-Inspired Immersive** layout/atmosphere blended with V1's academic credibility and V3's scroll storytelling.<br>• Initial font pairing: **Newsreader** (editorial serif), **Manrope** (modern sans-serif), **JetBrains Mono** (technical monospace).<br>• Iteration 03 Light/Dark palette tokens and baseline spacing/type/motion scales. |
 | **3. Flexible Implementation Decisions** | • Exact choice of interaction study variant from Studies **A–E** (select and refine the best option rather than implementing all).<br>• Final font adjustments (e.g., switching to V1 or V3 typography pairings if testing warrants).<br>• Specific CSS/token wiring (CSS custom properties + Tailwind integration) and routing structure for project pages.<br>• Derived edge tokens not in the original reference (e.g., Dark Mode `error` or extra surface steps), subject to WCAG contrast checks. |
-| **4. Features Requiring Further Exploration** | • **Scroll Storytelling:** Progressive reveals, restrained parallax, editorial transitions, and coordinated text-image motion (not satisfactorily solved in Stitch prototypes).<br>• **Scientific Background:** Low-contrast crystal lattice, atomic/molecular, electron probability, orbital, vector field, or mathematical geometry motifs and subtle scroll-responsive transformations (not satisfactorily solved in Stitch prototypes).<br>• **Switchable Hero Scene Visuals:** Exact visual compositions for the Physics, Engineering, and Computation scenes. |
+| **4. Features Requiring Further Exploration** | • **Scroll Storytelling:** Progressive reveals, restrained parallax, editorial transitions, and coordinated text-image motion (not satisfactorily solved in Stitch prototypes).<br>• **Scientific Background:** Low-contrast crystal lattice, atomic/molecular, electron probability, orbital, vector field, or mathematical geometry motifs and subtle scroll-responsive transformations (not satisfactorily solved in Stitch prototypes).<br>• **Switchable Hero Scene Visuals:** Visual compositions and future photography integration across Physics, Engineering, Computation, and Personal Exploration scenes. |
 | **5. Future Enhancements (P2)** | • Interactive physics simulations (e.g., live canvas numerical integrators).<br>• Interactive robotics visualizations.<br>• Dedicated research publications section.<br>• Technical articles / long-form writing section.<br>• Experimental interactive scientific or Physical AI web experiences. |

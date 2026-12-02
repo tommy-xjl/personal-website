@@ -16,7 +16,7 @@ This document intentionally excludes implementation details and visual design sp
 
 ## 2. Product Vision
 
-Build a credible, clear, and durable personal portfolio website representing Jialiang (Tommy) Xie as an interdisciplinary **Computer Science and Physics undergraduate at the University of British Columbia (UBC)**, aspiring researcher, and engineer working across robotics, computational physics, quantum mechanics, physical AI, and engineering research.
+Build a credible, clear, and durable personal portfolio website representing Jialiang Xie as an interdisciplinary **Computer Science and Physics undergraduate at the University of British Columbia (UBC)**, aspiring researcher, and engineer working across robotics, computational physics, quantum mechanics, physical AI, and engineering research.
 
 Rather than functioning as a generic template or marketing showcase, the product prioritizes **clarity, intellectual honesty, and technical substance**:
 - Presenting verified academic, engineering, and applied research work accurately, including honest framing of project maturity (e.g., prototype/v1 vs. production) and scientific caveats.
@@ -146,7 +146,7 @@ Each featured project has its own dedicated, shareable page containing:
 
 | ID | Feature | Requirement Description |
 | --- | --- | --- |
-| `P2-1` | **Interactive Physics Simulations** | Embed lightweight, browser-based interactive physics or numerical method demonstrations (e.g., wave propagation, dynamical systems, or surrogate comparisons). |
+| `P2-1` | **Interactive Physics Simulations** | Embed lightweight, browser-based interactive physics or numerical method demonstrations (including Concept C's **Double Pendulum phase-space explorer** and **Vector Field / Streamline playground**, plus wave propagation or surrogate comparisons). Not part of the MVP or Hero Issue. |
 | `P2-2` | **Robotics Visualizations** | Provide interactive 2D/3D kinematics, path-planning, or control-loop visualizations showcasing robotics concepts. |
 | `P2-3` | **Research Publications** | Add a dedicated Publications section or page with citation metadata, abstracts, co-authors, and links to papers/preprints once published. |
 | `P2-4` | **Technical Articles** | Add a long-form writing/notes section for engineering postmortems, research summaries, and technical explanations. |
@@ -179,6 +179,8 @@ Each featured project has its own dedicated, shareable page containing:
 
 ## 9. Acceptance Criteria
 
+> **Current Implementation Status (GitHub Issue #1 on `feature/hero-section`):** The **Homepage Hero Section** (`P0-2`) and **Floating Transparent Header Navigation** (`P0-3`, responsive across desktop and mobile via `P0-10`) are implemented as the initial baseline with placeholder `#projects`, `#about`, and `#contact` sections. All remaining P0 items (complete Education/Experience content, Projects overview cards, independent `ProjectDetailPage` routes, Resume access, interactive Light/Dark Mode toggle), P1 enhancements, and P2 expansions remain planned for subsequent issues.
+
 ### P0 — Core MVP Acceptance Criteria
 The Core MVP is complete when all of the following are verified:
 - [ ] **Accurate Identity:** Homepage and metadata accurately represent the owner as a UBC Computer Science and Physics undergraduate, aspiring researcher, and engineer, with no misrepresentation as a web developer or software engineering student.
@@ -204,7 +206,7 @@ The Core MVP is complete when all of the following are verified:
    - Layer in switchable Hero scenes, subtle scientific backgrounds, scroll storytelling, micro-interactions, and project transitions incrementally once P0 content and usability are validated.
 3. **Phase 3 — Academic & Interactive Growth (P2):**
    - Unhide **Publications** and **Technical Articles** navigation slots only when real, verified entries exist.
-   - Introduce **Interactive Physics Simulations**, **Robotics Visualizations**, and **Experimental Experiences** as self-contained modules attached to relevant projects or an Interactive Lab section so core site speed and maintainability stay intact.
+   - Introduce **Interactive Physics Simulations** (such as the Concept C **Double Pendulum phase-space explorer** and **Vector Field / Streamline playground**), **Robotics Visualizations**, and **Experimental Experiences** as self-contained modules attached to relevant projects or an Interactive Lab section so core site speed and maintainability stay intact.
 
 ---
 

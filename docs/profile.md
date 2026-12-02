@@ -11,12 +11,13 @@
 ## 1. Identity & Summary
 
 - **Full Name:** Jialiang Xie
+- **Public Display Name:** Jialiang Xie
 - **Preferred Name:** Tommy Xie (`Jialiang (Tommy) Xie`)
 - **Location:** Vancouver, BC, Canada
 - **Academic Identity:** Undergraduate student pursuing a Bachelor of Science (Combined Major in Computer Science and Physics) at the University of British Columbia (UBC)
 
 ### Short Public Bio (Verified)
-Jialiang (Tommy) Xie is a Computer Science and Physics undergraduate at the University of British Columbia (UBC). His background spans physics-informed machine learning and neural surrogate modeling during an Algorithm Engineering internship in Physical AI, competition and prototype robotics engineering, and full-stack technical tooling. His academic and engineering interests center on robotics, computational physics, quantum mechanics, physical AI, and engineering research.
+Jialiang Xie is a Computer Science and Physics undergraduate at the University of British Columbia (UBC). His background spans physics-informed machine learning and neural surrogate modeling during an Algorithm Engineering internship in Physical AI, competition and prototype robotics engineering, and full-stack technical tooling. His academic and engineering interests center on robotics, computational physics, quantum mechanics, physical AI, and engineering research.
 
 ---
 
