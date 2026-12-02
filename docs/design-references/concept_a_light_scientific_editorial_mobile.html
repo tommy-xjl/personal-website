@@ -1,0 +1,215 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jialiang (Tommy) Xie — Light Scientific Editorial (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#002045',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1A365D',
+        'on-primary-container': '#D6E3FF',
+        'secondary': '#555F70',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D9E3F8',
+        'on-secondary-container': '#121C2B',
+        'tertiary': '#633F0F',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEEDF',
+        'on-tertiary-container': '#2B1700',
+        'background': '#FAF9FD',
+        'on-background': '#1A1C1E',
+        'surface': '#FAF9FD',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F4F3F7',
+        'surface-container': '#EFEDF1',
+        'surface-container-high': '#E9E7EB',
+        'on-surface': '#1A1C1E',
+        'on-surface-variant': '#43474E',
+        'outline': '#74777F',
+        'outline-variant': '#C4C6CF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '72px',
+      },
+      fontFamily: {
+        'display': ['"Crimson Pro"', 'sans-serif'],
+        'headline': ['"Crimson Pro"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['60px', { lineHeight: '66px', letterSpacing: '-1.2px', fontWeight: '600' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;family=Crimson+Pro:ital,wght@0,500;0,600;1,500&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant px-md py-sm flex items-center justify-between">
+      <div class="flex flex-col">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Jialiang (Tommy) Xie</span>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">UBC · CS &amp; PHYSICS</span>
+      </div>
+      <a href="#contact" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Jump to contact" class="inline-flex items-center justify-center p-sm border border-outline-variant rounded-sm text-primary">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">mail</span>
+      </a>
+    </header>
+
+    <main class="flex-1">
+      <!-- 01 Hero -->
+      <section class="px-md py-xl border-b border-outline-variant flex flex-col gap-lg">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-tertiary tabular-nums">01 / MONOGRAPH · MAY 2029</span>
+        <h1 data-design-text-token="display-xl-mobile" class="font-display text-display-xl-mobile text-on-surface text-balance">
+          Where physical laws meet computational intelligence.
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+          Combined Major in Computer Science and Physics at UBC. Focusing on PINNs, neural aerodynamic surrogates, and autonomous robotics.
+        </p>
+        <div class="flex flex-col gap-sm">
+          <a href="#work" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center bg-primary text-on-primary px-lg py-sm rounded-sm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Examine Case Studies</span>
+          </a>
+          <a href="#contact" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center bg-surface-container-lowest text-primary border border-outline-variant px-lg py-sm rounded-sm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Curriculum Vitae</span>
+          </a>
+        </div>
+        <figure class="bg-surface-container-lowest border border-outline-variant rounded-sm p-sm flex flex-col gap-xs">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCIotEBv56mJ6mFMjHIIqsUOMiiZ238vlrjQTbe8uZ9oES5m7zDu4mU-BH6120kBgX_ee5dtOiNDlv5cOAZ0fY1Esnea7x3NG94muOJpEJ5fkL_RjUCPJBgJdeG_Pg6okAOiYxMN93eXbx1y-vvq_19fTY0pZWt-B4TRf90PlIuo5HMMvTjzboEUfJW4aTncfmpEQ5VqqnfLe9S8yicSfJf91acKISSOp0YH9zEw7ZPzsdjldJMlkLz1cm69VAjeZZNZCeC" alt="Portrait of Jialiang (Tommy) Xie" class="w-full aspect-[4/3] object-cover rounded-sm">
+          <figcaption data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">FIG. 00 — VANCOUVER, BC</figcaption>
+        </figure>
+      </section>
+
+      <!-- 02 About -->
+      <section class="px-md py-xl border-b border-outline-variant flex flex-col gap-md">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-tertiary tabular-nums">02 / ABOUT</span>
+        <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface">Academic Identity</h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+          Bridging theoretical mechanics and software construction (CPSC 110, 121, 210) toward graduate research in Physical AI and control systems.
+        </p>
+      </section>
+
+      <!-- 03 Selected Work -->
+      <section id="work" class="px-md py-xl border-b border-outline-variant flex flex-col gap-lg">
+        <div class="flex flex-col gap-xs">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-tertiary tabular-nums">03 / SELECTED WORK</span>
+          <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface">Case Studies</h2>
+        </div>
+
+        <article class="bg-surface-container-lowest border border-outline-variant rounded-sm p-md flex flex-col gap-sm">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">PLATE 01 · 3,880+ FEA CASES</span>
+          <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">PnetSIREN &amp; 3D Geodesic CNN</h3>
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAvECbh0BuFU-QJkldYPYi7j2bSIoVFHFEE5VGUU4wlTpRbrBw3dcsd2u3_Na3qUSz9beEu9EApWfSl5QbJbAouQqQ5cqLmU7ZG1a5hBQb8FZ4zukEOzjF2vrGrsUsWHKrmz1A6pKSqJrTzqizFbQ0_C9ykwRYdavQ-pBZLJGz4dzELYqFvbofUPZS5vMmCs8aKWoSoCBv1cbHWyAoILnsXamIobyGlYUQrizm51FCKmZZHAAHirb8" alt="Aerodynamic CFD streamlines" class="w-full aspect-video object-cover rounded-sm border border-outline-variant">
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+            Asymmetric penalty loss lifted high-stress prediction accuracy from 31% to 84% (R² &gt; 0.70); PGD shape optimization achieved R² = 0.60 across 1,983 test cases.
+          </p>
+        </article>
+
+        <article class="bg-surface-container-lowest border border-outline-variant rounded-sm p-md flex flex-col gap-sm">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">PLATE 02 · 6.52% LOOCV ERROR</span>
+          <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Autoclave Navier-Stokes PINN</h3>
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD1sc0D98ijeafsIanqSxdkmf4w-i7QWaizJPMN-AA5a17iYfOWTIu12l_-cROxRtPAPLl2NCkhWSzwvCpqRF4Bn0_KRsxYjWAsSjhGKPBa0KfdSkMh3EehDf6LadydoYEucmIsMKMIhLX8c1vm5ut78H81qORxaXsm3l3b5iAZc14xqi3RIu5c4ltL15YLwaPl6EpGRxwE8i8mghxtys-1OyP7ozH4pNyFuKHb1SxF_dmF1N1-_hviRI67" alt="2D Navier-Stokes thermal field" class="w-full aspect-[4/3] object-cover rounded-sm border border-outline-variant">
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+            Coupled Adam + L-BFGS inversion reconstructing thermal and velocity fields from sparse sensors.
+          </p>
+        </article>
+
+        <article class="bg-surface-container-lowest border border-outline-variant rounded-sm p-md flex flex-col gap-xs">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">PLATE 03 &amp; 04</span>
+          <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">SGT-700 WebGL CFD &amp; EduScheduler</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+            Zero-dependency 20MB CAD turbine slicing in WebGL, plus a full-stack multi-constraint heuristic scheduler packaged as a standalone executable.
+          </p>
+        </article>
+      </section>
+
+      <!-- 04 Experience -->
+      <section class="px-md py-xl border-b border-outline-variant flex flex-col gap-md">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-tertiary tabular-nums">04 / RESEARCH &amp; EXPERIENCE</span>
+        <div class="flex flex-col gap-md">
+          <div class="border-l-2 border-primary pl-md flex flex-col gap-xs">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">MAY – AUG 2026</span>
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Algorithm Eng. Intern · Smartbooks Tech</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Delivered Embraer PHM &amp; digital twin briefing; built PnetSIREN &amp; PINN pipelines.</p>
+          </div>
+          <div class="border-l-2 border-outline-variant pl-md flex flex-col gap-xs">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">2022 – 2024</span>
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Aerospace Club President · FRC · InnoX</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">150-slide space curriculum TA, Mars UAV squad, FRC 2nd Prize, ROS prototype lead.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 & 06 Lab & Beyond -->
+      <section class="px-md py-xl border-b border-outline-variant flex flex-col gap-md">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-tertiary tabular-nums">05–06 / LAB &amp; BEYOND</span>
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrByXqKJTi5NTphyAdFeb9oo-f-kxA1ph-J0Ia8YTB5u3EWX8BUfbe8f2zRL_2EiwuCrrdrNSpRuRFTHKG-isVT_eYJOr1NatxSFBWozQ4SOD8oUHEP2viWopWiMPUqtVZ-go5LI7DyrCym3LHaxqhpjkUhjhT738o9ItGXKm8ICCB_hQm1n1tsbWnfb-5pkLNgXMxJzsIJ0WxiaE9FOrxEZyNDJHD23y7AZKK3gihT-KWwT1E2bZDT9G3Xe" alt="Alpine ski tracks in British Columbia" class="w-full aspect-video object-cover rounded-sm border border-outline-variant">
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+          Outside computational notebooks and robotics labs: alpine skiing in BC, competitive soccer, and mountain exploration.
+        </p>
+      </section>
+    </main>
+
+    <!-- 07 Contact -->
+    <footer id="contact" class="px-md py-xl flex flex-col gap-sm">
+      <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">07 / CONTACT</span>
+      <a href="mailto:tommyxjl@student.ubc.ca" data-design-text-token="mono-md" class="font-mono text-mono-md text-primary">tommyxjl@student.ubc.ca</a>
+      <div class="flex items-center gap-md">
+        <a href="https://github.com/tommy-xjl" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant">GitHub</a>
+        <a href="https://linkedin.com/in/jialiang-xie-b3b8a0389" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant">LinkedIn</a>
+      </div>
+    </footer>
+  </div>
+
+
+</body></html>
