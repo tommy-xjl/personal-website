@@ -1,0 +1,181 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jialiang (Tommy) Xie — Interactive Physics Experience (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#005C55',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#0F766E',
+        'on-primary-container': '#A3FAEF',
+        'secondary': '#466460',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#C5E6E1',
+        'on-secondary-container': '#173532',
+        'tertiary': '#7F4025',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFDBCE',
+        'on-tertiary-container': '#370E00',
+        'background': '#F7FAF8',
+        'on-background': '#181C1C',
+        'surface': '#F7FAF8',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F4F3',
+        'surface-container': '#EBEFED',
+        'surface-container-high': '#E5E9E7',
+        'on-surface': '#181C1C',
+        'on-surface-variant': '#3E4947',
+        'outline': '#6E7977',
+        'outline-variant': '#BDC9C6',
+        'lab-surface': '#101414',
+        'on-lab-surface': '#E0E3E1',
+        'lab-accent': '#80D5CB',
+        'lab-trajectory': '#FFB598',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['54px', { lineHeight: '60px', letterSpacing: '-1.0px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['19px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '140ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;family=Red+Hat+Display:wght@600;700&amp;family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant px-md py-sm flex items-center justify-between">
+      <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Tommy Xie · Lab</span>
+      <a href="#contact" data-design-text-token="label-lg" class="font-label text-label-lg bg-primary text-on-primary px-md py-xs rounded-full">Contact</a>
+    </header>
+
+    <main class="flex-1">
+      <section class="px-md py-xl border-b border-outline-variant flex flex-col gap-md">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-tertiary">01 · COMPUTATIONAL PHYSICS · UBC 2029</span>
+        <h1 data-design-text-token="display-xl-mobile" class="font-display text-display-xl-mobile text-on-surface text-balance">
+          Where equations meet physical intelligence.
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+          UBC CS &amp; Physics undergraduate exploring PINNs, aerodynamic surrogates, and autonomous robotics.
+        </p>
+
+        <!-- Mobile Interactive Pendulum -->
+        <div class="bg-lab-surface text-on-lab-surface rounded-md p-md flex flex-col gap-sm">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-lab-accent">RK4 DOUBLE PENDULUM</span>
+            <button id="m-perturb" type="button" class="bg-primary text-on-primary px-sm py-xs rounded-full font-mono text-mono-sm">Perturb</button>
+          </div>
+          <canvas id="m-pendulum" width="320" height="200" class="w-full h-44 rounded-sm bg-lab-surface border border-outline-variant"></canvas>
+        </div>
+      </section>
+
+      <section class="px-md py-xl border-b border-outline-variant flex flex-col gap-md">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-tertiary">03 · SELECTED WORK</span>
+        <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-md flex flex-col gap-sm">
+          <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">PnetSIREN &amp; 3D Geodesic CNN</h3>
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAvECbh0BuFU-QJkldYPYi7j2bSIoVFHFEE5VGUU4wlTpRbrBw3dcsd2u3_Na3qUSz9beEu9EApWfSl5QbJbAouQqQ5cqLmU7ZG1a5hBQb8FZ4zukEOzjF2vrGrsUsWHKrmz1A6pKSqJrTzqizFbQ0_C9ykwRYdavQ-pBZLJGz4dzELYqFvbofUPZS5vMmCs8aKWoSoCBv1cbHWyAoILnsXamIobyGlYUQrizm51FCKmZZHAAHirb8" alt="CFD streamlines" class="w-full aspect-video object-cover rounded-sm">
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">3,880+ FEA cases; 84% high-stress accuracy; PGD shape optimization R² = 0.60.</p>
+        </article>
+        <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-md flex flex-col gap-sm">
+          <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Autoclave Navier-Stokes PINN</h3>
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD1sc0D98ijeafsIanqSxdkmf4w-i7QWaizJPMN-AA5a17iYfOWTIu12l_-cROxRtPAPLl2NCkhWSzwvCpqRF4Bn0_KRsxYjWAsSjhGKPBa0KfdSkMh3EehDf6LadydoYEucmIsMKMIhLX8c1vm5ut78H81qORxaXsm3l3b5iAZc14xqi3RIu5c4ltL15YLwaPl6EpGRxwE8i8mghxtys-1OyP7ozH4pNyFuKHb1SxF_dmF1N1-_hviRI67" alt="2D Navier-Stokes thermal field" class="w-full aspect-video object-cover rounded-sm">
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">6.52% LOOCV test error reconstructing velocity &amp; temperature from sparse sensors.</p>
+        </article>
+      </section>
+
+      <section class="px-md py-xl border-b border-outline-variant flex flex-col gap-sm">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-tertiary">04–06 · EXPERIENCE &amp; BEYOND</span>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Smartbooks Tech Algorithm Intern (Embraer briefing), Space-Tech TA, FRC 2nd Prize, InnoX ROS Lead. Outside: BC alpine skiing &amp; soccer.</p>
+      </section>
+    </main>
+
+    <footer id="contact" class="px-md py-lg flex flex-col gap-xs">
+      <a href="mailto:tommyxjl@student.ubc.ca" data-design-text-token="mono-md" class="font-mono text-mono-md text-primary">tommyxjl@student.ubc.ca</a>
+      <div class="flex gap-md">
+        <a href="https://github.com/tommy-xjl" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant">GitHub</a>
+        <a href="https://linkedin.com/in/jialiang-xie-b3b8a0389" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant">LinkedIn</a>
+      </div>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      const c = document.getElementById('m-pendulum');
+      const ctx = c.getContext('2d');
+      let t1 = 2.0, t2 = 1.6, w1 = 0, w2 = 0;
+      const g = 9.81, L1 = 56, L2 = 56;
+      function draw() {
+        ctx.fillStyle = '#101414';
+        ctx.fillRect(0, 0, c.width, c.height);
+        const ox = c.width / 2, oy = 60;
+        const x1 = ox + L1 * Math.sin(t1), y1 = oy + L1 * Math.cos(t1);
+        const x2 = x1 + L2 * Math.sin(t2), y2 = y1 + L2 * Math.cos(t2);
+        ctx.strokeStyle = '#80D5CB'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+        ctx.fillStyle = '#FFB598'; ctx.beginPath(); ctx.arc(x2, y2, 6, 0, Math.PI * 2); ctx.fill();
+      }
+      document.getElementById('m-perturb').addEventListener('click', () => {
+        t1 += 0.35; t2 -= 0.4; draw();
+      });
+      draw();
+    })();
+  </script>
+
+
+</body></html>

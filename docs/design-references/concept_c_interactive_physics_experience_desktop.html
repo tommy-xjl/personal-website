@@ -1,0 +1,421 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jialiang (Tommy) Xie — Interactive Physics Experience</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#005C55',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#0F766E',
+        'on-primary-container': '#A3FAEF',
+        'secondary': '#466460',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#C5E6E1',
+        'on-secondary-container': '#173532',
+        'tertiary': '#7F4025',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFDBCE',
+        'on-tertiary-container': '#370E00',
+        'background': '#F7FAF8',
+        'on-background': '#181C1C',
+        'surface': '#F7FAF8',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F4F3',
+        'surface-container': '#EBEFED',
+        'surface-container-high': '#E5E9E7',
+        'on-surface': '#181C1C',
+        'on-surface-variant': '#3E4947',
+        'outline': '#6E7977',
+        'outline-variant': '#BDC9C6',
+        'lab-surface': '#101414',
+        'on-lab-surface': '#E0E3E1',
+        'lab-accent': '#80D5CB',
+        'lab-trajectory': '#FFB598',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['54px', { lineHeight: '60px', letterSpacing: '-1.0px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['19px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '140ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;family=Red+Hat+Display:wght@600;700&amp;family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top Lab Navigation -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-xl py-md flex items-center justify-between">
+        <a href="#hero" class="flex items-center gap-sm">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Jialiang (Tommy) Xie</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary bg-secondary-container px-sm py-xs rounded-full">UBC · CS &amp; PHYSICS</span>
+        </a>
+        <nav aria-label="Primary" class="flex items-center gap-lg">
+          <a href="#about" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant hover:text-primary transition-colors duration-state-change">About</a>
+          <a href="#work" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant hover:text-primary transition-colors duration-state-change">Work</a>
+          <a href="#experience" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant hover:text-primary transition-colors duration-state-change">Experience</a>
+          <a href="#lab" data-design-text-token="body-md" class="font-body text-body-md text-primary font-medium">Interactive Lab</a>
+          <a href="#beyond" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant hover:text-primary transition-colors duration-state-change">Beyond</a>
+          <a href="#contact" data-design-text-token="label-lg" class="font-label text-label-lg bg-primary text-on-primary px-md py-xs rounded-full hover:bg-primary-container transition-colors duration-state-change">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- 01 — INTERACTIVE HERO (SPLIT WITH LIVE RK4 DOUBLE PENDULUM) -->
+      <section id="hero" class="max-w-7xl mx-auto px-xl py-2xl border-b border-outline-variant">
+        <div class="grid grid-cols-12 gap-xl items-center">
+          <div class="col-span-6 flex flex-col gap-lg">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-tertiary">01 · COMPUTATIONAL PHYSICS &amp; PHYSICAL AI</span>
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-xl" class="font-display text-display-xl text-on-surface text-balance">
+              Where differential equations meet physical intelligence.
+            </h1>
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+              I am Jialiang (Tommy) Xie, studying Computer Science and Physics at UBC (Class of 2029). I design physics-informed neural networks, aerodynamic surrogates, and autonomous robotic systems—and build interactive simulations to test intuition.
+            </p>
+            <div class="flex items-center gap-md">
+              <a href="#lab" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center bg-primary text-on-primary px-lg py-sm rounded-full hover:bg-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Explore Vector Field Lab</span>
+              </a>
+              <a href="#work" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center bg-surface-container-lowest text-primary border border-outline-variant px-lg py-sm rounded-full hover:border-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Selected Case Studies</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Interactive RK4 Double Pendulum Stage -->
+          <div class="col-span-6 bg-lab-surface text-on-lab-surface rounded-lg border border-outline-variant p-lg flex flex-col gap-md">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-lab-accent">FIG. 01 · COUPLED DOUBLE PENDULUM (RK4)</span>
+              <span id="pendulum-readout" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-lab-trajectory tabular-nums">θ₁=2.10 θ₂=1.80 rad</span>
+            </div>
+            <canvas id="pendulum-canvas" width="520" height="320" class="w-full h-72 rounded-md bg-lab-surface border border-outline-variant"></canvas>
+            <div class="flex items-center justify-between gap-md">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-lab-surface">Sensitivity to initial conditions (Δθ₀ = 0.01 rad).</p>
+              <div class="flex items-center gap-sm shrink-0">
+                <button id="pendulum-toggle" type="button" class="bg-primary text-on-primary px-md py-xs rounded-full font-label text-label-lg">Pause</button>
+                <button id="pendulum-reset" type="button" class="border border-outline text-on-lab-surface px-md py-xs rounded-full font-label text-label-lg">Perturb</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 — ABOUT ME -->
+      <section id="about" class="max-w-7xl mx-auto px-xl py-2xl border-b border-outline-variant">
+        <div class="grid grid-cols-12 gap-xl items-start">
+          <div class="col-span-4 flex flex-col gap-sm">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-tertiary">02 · ABOUT ME</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Bridging Theory &amp; Systems</h2>
+          </div>
+          <div class="col-span-8 grid grid-cols-2 gap-xl">
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">
+              At UBC, my combined CS &amp; Physics coursework—from CPSC 110/121/210 to Intermediate Mechanics and Multivariable Calculus—grounds my interest in robotics, control systems, and physics-informed ML.
+            </p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+              My goal is to build computational tools and Physical AI models that respect conservation laws and boundary conditions—supporting future research, engineering teams, and graduate studies.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 — SELECTED WORK -->
+      <section id="work" class="max-w-7xl mx-auto px-xl py-2xl border-b border-outline-variant flex flex-col gap-xl">
+        <div class="flex items-end justify-between">
+          <div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-tertiary">03 · SELECTED WORK</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Case Studies in Physics &amp; Computation</h2>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-lg">
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAvECbh0BuFU-QJkldYPYi7j2bSIoVFHFEE5VGUU4wlTpRbrBw3dcsd2u3_Na3qUSz9beEu9EApWfSl5QbJbAouQqQ5cqLmU7ZG1a5hBQb8FZ4zukEOzjF2vrGrsUsWHKrmz1A6pKSqJrTzqizFbQ0_C9ykwRYdavQ-pBZLJGz4dzELYqFvbofUPZS5vMmCs8aKWoSoCBv1cbHWyAoILnsXamIobyGlYUQrizm51FCKmZZHAAHirb8" alt="CFD aerodynamic streamlines" class="w-full aspect-video object-cover rounded-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">SURROGATE ML</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-tertiary tabular-nums">84% STRESS ACC</span>
+            </div>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">PnetSIREN &amp; 3D Geodesic CNN</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+              3,880+ FEA cases; asymmetric penalty loss raised R² &gt; 0.70. Poly-cube GCNN + PGD shape optimization (R² = 0.60).
+            </p>
+          </article>
+
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD1sc0D98ijeafsIanqSxdkmf4w-i7QWaizJPMN-AA5a17iYfOWTIu12l_-cROxRtPAPLl2NCkhWSzwvCpqRF4Bn0_KRsxYjWAsSjhGKPBa0KfdSkMh3EehDf6LadydoYEucmIsMKMIhLX8c1vm5ut78H81qORxaXsm3l3b5iAZc14xqi3RIu5c4ltL15YLwaPl6EpGRxwE8i8mghxtys-1OyP7ozH4pNyFuKHb1SxF_dmF1N1-_hviRI67" alt="2D Navier-Stokes thermal field" class="w-full aspect-video object-cover rounded-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">MULTIPHYSICS PINN</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-tertiary tabular-nums">6.52% LOOCV</span>
+            </div>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Autoclave Navier-Stokes Inversion</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+              Coupled Adam + L-BFGS optimization with autograd PDE residuals reconstructing velocity and temperature from sparse sensors.
+            </p>
+          </article>
+
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrASWjElxw6ZzYFEFzVG6bDZ0kEiOT3yx_XcBGGkMzCM1McKpZYbxsO4xi19WUsKD5kBsBBltybkDeGXSSpMdX1bcZ2PO1YSpgbwpqfDFIzIstIjqS-8_vyqmIx0zdeX4npwaboUfrF_KwBajP-UySpmFPBpYO8OBHdz8f-qjlAumCbQtGmmRj1_BQN2-ixYBFl-PFy2GkaA0A7laAdAkl0llF70dd06IvwNncC0UjTuJxy5-K2BIYcD5bg" alt="Mars UAV and robotics hardware" class="w-full aspect-video object-cover rounded-sm">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">ROBOTICS &amp; WEBGL</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-tertiary tabular-nums">20MB CAD · -20% LOC</span>
+            </div>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">SGT-700 WebGL, Mars UAV &amp; EduScheduler</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+              Zero-dependency turbine CFD slicing, FRC Autonomous Award chassis control, and 8-schema heuristic scheduling engine.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 04 — RESEARCH & EXPERIENCE -->
+      <section id="experience" class="max-w-7xl mx-auto px-xl py-2xl border-b border-outline-variant">
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-tertiary block mb-sm">04 · RESEARCH &amp; EXPERIENCE</span>
+        <div class="grid grid-cols-2 gap-lg">
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-xs">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">MAY 2026 – AUG 2026</span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Beijing Smartbooks Technology Co., Ltd.</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Algorithm Engineering Intern (Agent &amp; Physical AI). Delivered Embraer PHM &amp; digital twin briefing; built PnetSIREN, GCNN, PINN, and SGT-700 WebGL CFD.</p>
+          </div>
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-xs">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-outline tabular-nums">2022 – 2024</span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Space-Tech TA, Aerospace Club, FRC &amp; InnoX</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">150-slide orbital mechanics TA; 190+ member Aerospace Club President (Mars UAV); FRC China Playoffs 2nd Prize; InnoX ROS mobile robot lead.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 — INTERACTIVE LAB (LIVE 2D POTENTIAL FLOW VECTOR FIELD) -->
+      <section id="lab" class="max-w-7xl mx-auto px-xl py-2xl border-b border-outline-variant">
+        <div class="bg-lab-surface text-on-lab-surface rounded-lg p-xl grid grid-cols-12 gap-xl items-center">
+          <div class="col-span-5 flex flex-col gap-md">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-lab-accent">05 · INTERACTIVE LAB · LIVE VECTOR FIELD</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-lab-surface">2D Potential Flow &amp; Streamline Explorer</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-lab-surface text-pretty">
+              Move your cursor across the field to reposition the aerodynamic doublet singularity and observe real-time velocity vectors $\mathbf{u}(x, y)$—a conceptual companion to my Navier-Stokes PINN and WebGL CFD work.
+            </p>
+            <div class="flex items-center gap-sm">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-lab-trajectory">∇·u = 0 (Incompressible)</span>
+            </div>
+          </div>
+          <div class="col-span-7">
+            <canvas id="flow-canvas" width="600" height="280" class="w-full h-64 rounded-md border border-outline-variant bg-lab-surface cursor-crosshair"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06 — BEYOND ENGINEERING -->
+      <section id="beyond" class="max-w-7xl mx-auto px-xl py-2xl border-b border-outline-variant">
+        <div class="grid grid-cols-12 gap-xl items-center">
+          <div class="col-span-6 flex flex-col gap-sm">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-tertiary">06 · BEYOND ENGINEERING</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Skiing, Soccer &amp; Outdoor Exploration</h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">
+              Beyond research and code, I spend time skiing British Columbia&#39;s coastal mountains, playing soccer, and exploring new trails—bringing the same curiosity to the outdoors that drives my work in physics and robotics.
+            </p>
+          </div>
+          <div class="col-span-6">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrByXqKJTi5NTphyAdFeb9oo-f-kxA1ph-J0Ia8YTB5u3EWX8BUfbe8f2zRL_2EiwuCrrdrNSpRuRFTHKG-isVT_eYJOr1NatxSFBWozQ4SOD8oUHEP2viWopWiMPUqtVZ-go5LI7DyrCym3LHaxqhpjkUhjhT738o9ItGXKm8ICCB_hQm1n1tsbWnfb-5pkLNgXMxJzsIJ0WxiaE9FOrxEZyNDJHD23y7AZKK3gihT-KWwT1E2bZDT9G3Xe" alt="Alpine ski tracks in British Columbia" class="w-full aspect-video object-cover rounded-md border border-outline-variant">
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 07 — CONTACT -->
+    <footer id="contact" class="max-w-7xl w-full mx-auto px-xl py-xl flex items-center justify-between">
+      <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant">07 · Jialiang (Tommy) Xie · Vancouver, BC</span>
+      <div class="flex items-center gap-lg">
+        <a href="mailto:tommyxjl@student.ubc.ca" data-design-text-token="mono-md" class="font-mono text-mono-md text-primary hover:underline">tommyxjl@student.ubc.ca</a>
+        <a href="https://github.com/tommy-xjl" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-primary">GitHub</a>
+        <a href="https://linkedin.com/in/jialiang-xie-b3b8a0389" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-primary">LinkedIn</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // 1. RK4 Double Pendulum
+      const pCanvas = document.getElementById('pendulum-canvas');
+      const pCtx = pCanvas.getContext('2d');
+      const readout = document.getElementById('pendulum-readout');
+      let running = !reducedMotion;
+      let state = { t1: 2.1, t2: 1.8, w1: 0, w2: 0 };
+      let trail = [];
+      const g = 9.81, L1 = 92, L2 = 92, m1 = 1, m2 = 1;
+
+      function deriv(s) {
+        const d = s.t1 - s.t2;
+        const den1 = (2 * m1 + m2 - m2 * Math.cos(2 * d));
+        const a1 = (-g * (2 * m1 + m2) * Math.sin(s.t1) - m2 * g * Math.sin(s.t1 - 2 * s.t2) - 2 * Math.sin(d) * m2 * (s.w2 * s.w2 * L2 + s.w1 * s.w1 * L1 * Math.cos(d))) / (L1 * den1);
+        const a2 = (2 * Math.sin(d) * (s.w1 * s.w1 * L1 * (m1 + m2) + g * (m1 + m2) * Math.cos(s.t1) + s.w2 * s.w2 * L2 * m2 * Math.cos(d))) / (L2 * den1);
+        return { dt1: s.w1, dt2: s.w2, dw1: a1, dw2: a2 };
+      }
+
+      function stepRK4(dt) {
+        const k1 = deriv(state);
+        const k2 = deriv({ t1: state.t1 + 0.5*dt*k1.dt1, t2: state.t2 + 0.5*dt*k1.dt2, w1: state.w1 + 0.5*dt*k1.dw1, w2: state.w2 + 0.5*dt*k1.dw2 });
+        const k3 = deriv({ t1: state.t1 + 0.5*dt*k2.dt1, t2: state.t2 + 0.5*dt*k2.dt2, w1: state.w1 + 0.5*dt*k2.dw1, w2: state.w2 + 0.5*dt*k2.dw2 });
+        const k4 = deriv({ t1: state.t1 + dt*k3.dt1, t2: state.t2 + dt*k3.dt2, w1: state.w1 + dt*k3.dw1, w2: state.w2 + dt*k3.dw2 });
+        state.t1 += (dt/6)*(k1.dt1 + 2*k2.dt1 + 2*k3.dt1 + k4.dt1);
+        state.t2 += (dt/6)*(k1.dt2 + 2*k2.dt2 + 2*k3.dt2 + k4.dt2);
+        state.w1 += (dt/6)*(k1.dw1 + 2*k2.dw1 + 2*k3.dw1 + k4.dw1);
+        state.w2 += (dt/6)*(k1.dw2 + 2*k2.dw2 + 2*k3.dw2 + k4.dw2);
+      }
+
+      function drawPendulum() {
+        pCtx.fillStyle = '#101414';
+        pCtx.fillRect(0, 0, pCanvas.width, pCanvas.height);
+        const ox = pCanvas.width / 2, oy = 110;
+        const x1 = ox + L1 * Math.sin(state.t1), y1 = oy + L1 * Math.cos(state.t1);
+        const x2 = x1 + L2 * Math.sin(state.t2), y2 = y1 + L2 * Math.cos(state.t2);
+
+        trail.push({ x: x2, y: y2 });
+        if (trail.length > 90) trail.shift();
+
+        if (trail.length > 1) {
+          pCtx.beginPath();
+          pCtx.strokeStyle = 'rgba(255, 181, 152, 0.55)';
+          pCtx.lineWidth = 1.5;
+          pCtx.moveTo(trail[0].x, trail[0].y);
+          for (let i = 1; i < trail.length; i++) pCtx.lineTo(trail[i].x, trail[i].y);
+          pCtx.stroke();
+        }
+
+        pCtx.strokeStyle = '#80D5CB';
+        pCtx.lineWidth = 2;
+        pCtx.beginPath();
+        pCtx.moveTo(ox, oy);
+        pCtx.lineTo(x1, y1);
+        pCtx.lineTo(x2, y2);
+        pCtx.stroke();
+
+        pCtx.fillStyle = '#80D5CB';
+        pCtx.beginPath(); pCtx.arc(x1, y1, 6, 0, Math.PI * 2); pCtx.fill();
+        pCtx.fillStyle = '#FFB598';
+        pCtx.beginPath(); pCtx.arc(x2, y2, 7, 0, Math.PI * 2); pCtx.fill();
+
+        readout.textContent = `θ₁=${state.t1.toFixed(2)} θ₂=${state.t2.toFixed(2)} rad`;
+      }
+
+      function loop() {
+        if (running) { stepRK4(0.16); drawPendulum(); }
+        requestAnimationFrame(loop);
+      }
+      drawPendulum();
+      requestAnimationFrame(loop);
+
+      document.getElementById('pendulum-toggle').addEventListener('click', (e) => {
+        running = !running;
+        e.target.textContent = running ? 'Pause' : 'Run';
+      });
+      document.getElementById('pendulum-reset').addEventListener('click', () => {
+        state = { t1: 2.1 + (Math.random() - 0.5) * 0.3, t2: 1.8 + (Math.random() - 0.5) * 0.3, w1: 0, w2: 0 };
+        trail = [];
+        drawPendulum();
+      });
+
+      // 2. 2D Potential Flow Vector Field
+      const fCanvas = document.getElementById('flow-canvas');
+      const fCtx = fCanvas.getContext('2d');
+      let cx = 300, cy = 140;
+
+      function drawFlow() {
+        fCtx.fillStyle = '#101414';
+        fCtx.fillRect(0, 0, fCanvas.width, fCanvas.height);
+        const step = 28;
+        const R2 = 1800;
+        for (let x = step; x < fCanvas.width; x += step) {
+          for (let y = step; y < fCanvas.height; y += step) {
+            const dx = x - cx, dy = y - cy;
+            const r2 = Math.max(dx * dx + dy * dy, 400);
+            const vx = 1 - R2 * (dx * dx - dy * dy) / (r2 * r2);
+            const vy = -2 * R2 * dx * dy / (r2 * r2);
+            const mag = Math.hypot(vx, vy) || 1;
+            const len = 14;
+            const ux = (vx / mag) * len, uy = (vy / mag) * len;
+            fCtx.strokeStyle = mag > 1.25 ? '#FFB598' : '#80D5CB';
+            fCtx.lineWidth = 1.4;
+            fCtx.beginPath();
+            fCtx.moveTo(x - ux * 0.4, y - uy * 0.4);
+            fCtx.lineTo(x + ux * 0.6, y + uy * 0.6);
+            fCtx.stroke();
+          }
+        }
+        fCtx.strokeStyle = '#FFB598';
+        fCtx.lineWidth = 2;
+        fCtx.beginPath();
+        fCtx.arc(cx, cy, 24, 0, Math.PI * 2);
+        fCtx.stroke();
+      }
+
+      fCanvas.addEventListener('mousemove', (e) => {
+        const rect = fCanvas.getBoundingClientRect();
+        cx = ((e.clientX - rect.left) / rect.width) * fCanvas.width;
+        cy = ((e.clientY - rect.top) / rect.height) * fCanvas.height;
+        drawFlow();
+      });
+      drawFlow();
+    })();
+  </script>
+
+
+</body></html>

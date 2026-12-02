@@ -1,0 +1,203 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iter 03 · V3 Scientific Scroll Experience — Jialiang (Tommy) Xie</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#005C55',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F766E',
+        'light-on-primary-container': '#A3FAEF',
+        'light-secondary': '#466460',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C5E6E1',
+        'light-on-secondary-container': '#173532',
+        'light-tertiary': '#7F4025',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCE',
+        'light-on-tertiary-container': '#370E00',
+        'light-background': '#F7FAF8',
+        'light-on-background': '#181C1C',
+        'light-surface': '#F7FAF8',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F3',
+        'light-surface-container': '#EBEFED',
+        'light-on-surface': '#181C1C',
+        'light-on-surface-variant': '#3E4947',
+        'light-outline': '#6E7977',
+        'light-outline-variant': '#BDC9C6',
+        'dark-primary': '#76D7CB',
+        'dark-on-primary': '#003732',
+        'dark-primary-container': '#0F766E',
+        'dark-on-primary-container': '#A3FAEF',
+        'dark-secondary': '#ACCDC8',
+        'dark-on-secondary': '#173532',
+        'dark-secondary-container': '#2A4744',
+        'dark-on-secondary-container': '#C5E6E1',
+        'dark-tertiary': '#FFB598',
+        'dark-on-tertiary': '#552007',
+        'dark-tertiary-container': '#7F4025',
+        'dark-on-tertiary-container': '#FFDBCE',
+        'dark-background': '#0E1514',
+        'dark-on-background': '#E2EAE8',
+        'dark-surface': '#0E1514',
+        'dark-surface-container-lowest': '#0A100F',
+        'dark-surface-container-low': '#161F1E',
+        'dark-surface-container': '#1D2726',
+        'dark-on-surface': '#E2EAE8',
+        'dark-on-surface-variant': '#B8C7C4',
+        'dark-outline': '#889794',
+        'dark-outline-variant': '#2C3B39',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Source Serif 4"', 'sans-serif'],
+        'headline': ['"Source Serif 4"', 'sans-serif'],
+        'title': ['"IBM Plex Sans"', 'sans-serif'],
+        'body': ['"IBM Plex Sans"', 'sans-serif'],
+        'label': ['"IBM Plex Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-1.0px', fontWeight: '600' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'title-lg': ['19px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '320ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Inter:wght@400;500;600&amp;family=STIX+Two+Text:wght@500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    .font-v3-serif { font-family: 'STIX Two Text', serif; }
+    .font-v3-sans { font-family: 'Inter', sans-serif; }
+    .font-v3-mono { font-family: 'IBM Plex Mono', monospace; }
+    .coord-bg { background-image: linear-gradient(to right, rgba(0, 92, 85, 0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(0, 92, 85, 0.06) 1px, transparent 1px); background-size: 48px 48px; }
+    .dark .coord-bg { background-image: linear-gradient(to right, rgba(118, 215, 203, 0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(118, 215, 203, 0.06) 1px, transparent 1px); }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface antialiased coord-bg">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <header class="sticky top-0 z-30 bg-light-surface/95 dark:bg-dark-surface/95 border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-7xl mx-auto px-xl py-md flex items-center justify-between">
+        <a href="#hero" class="font-v3-serif text-title-lg">Jialiang (Tommy) Xie</a>
+        <nav aria-label="Primary" class="flex items-center gap-lg font-v3-sans text-body-md">
+          <a href="#story" class="text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">Scroll Narrative</a>
+          <a href="#experience" class="text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">Experience</a>
+          <a href="#contact" class="text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">Contact</a>
+          <button id="v3-theme" type="button" class="border border-light-outline-variant dark:border-dark-outline-variant px-md py-xs rounded-full font-v3-mono text-mono-sm">Theme</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <section id="hero" class="max-w-7xl mx-auto px-xl py-2xl border-b border-light-outline-variant dark:border-dark-outline-variant grid grid-cols-12 gap-xl items-center">
+        <div class="col-span-7 flex flex-col gap-md">
+          <span class="font-v3-mono text-mono-sm text-light-tertiary dark:text-dark-tertiary">STIX TWO TEXT + INTER · SCROLL NARRATIVE</span>
+          <h1 class="font-v3-serif text-display-xl text-balance">From conservation laws to autonomous physical systems.</h1>
+          <p class="font-v3-sans text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+            Combined Major in Computer Science and Physics at UBC (Class of 2029). Scroll through progressive case studies or open any project page.
+          </p>
+        </div>
+        <div class="col-span-5">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrC5Qi0YZJ_zCwz3Dy6wYNoyW3XdOeO54sIhOeXSaL1_F0UlbhiWjcO_XYAfFX6EoQPYZkZSiTZvXlHBcJAvrNnRl3iEbeZ2xqgpBq8i8vNHE_g3bLguZQV7FlwoEhGa3_IArp43ZXWuWk3KBMn8UaefGRcrJTMCt1AOK8N4353AuQ_EjoS86bEBD4jgRdRkhLoZgZvyoPcT43X4Api2GtXz-oxavtMcRGQ6IegIdMRrdF4nGyZHheAnkXPf4oLW9g" alt="Robotic kinematics and control trajectory arcs" class="w-full aspect-video object-cover rounded-md border border-light-outline-variant dark:border-dark-outline-variant">
+        </div>
+      </section>
+
+      <!-- STICKY SCROLL STORYTELLING SECTION -->
+      <section id="story" class="max-w-7xl mx-auto px-xl py-2xl border-b border-light-outline-variant dark:border-dark-outline-variant grid grid-cols-12 gap-xl items-start">
+        <div class="col-span-5 flex flex-col gap-xl">
+          <div class="story-step bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-primary dark:border-dark-primary rounded-md p-lg cursor-pointer" data-img="../../images/cfd_turbine_vis.jpg">
+            <span class="font-v3-mono text-mono-sm text-light-tertiary dark:text-dark-tertiary">CHAPTER 01 · AERODYNAMICS</span>
+            <h2 class="font-v3-serif text-headline-md mt-xs mb-xs">PnetSIREN &amp; 3D Geodesic CNN</h2>
+            <p class="font-v3-sans text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">3,880+ FEA cases; asymmetric penalty loss lifted critical stress accuracy from 31% to 84% (R² &gt; 0.70).</p>
+          </div>
+          <div class="story-step bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-lg cursor-pointer" data-img="../../images/pinn_thermal_field.jpg">
+            <span class="font-v3-mono text-mono-sm text-light-primary dark:text-dark-primary">CHAPTER 02 · MULTIPHYSICS</span>
+            <h2 class="font-v3-serif text-headline-md mt-xs mb-xs">Autoclave Navier-Stokes PINN</h2>
+            <p class="font-v3-sans text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Two-stage Adam + L-BFGS inversion reconstructing thermal and velocity fields (6.52% LOOCV error).</p>
+          </div>
+          <div class="story-step bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-lg cursor-pointer" data-img="../../images/aerospace_uav_lab.jpg">
+            <span class="font-v3-mono text-mono-sm text-light-primary dark:text-dark-primary">CHAPTER 03 · ROBOTICS</span>
+            <h2 class="font-v3-serif text-headline-md mt-xs mb-xs">Mars UAV, FRC &amp; InnoX ROS</h2>
+            <p class="font-v3-sans text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Aerospace Club President (190+ members), FRC China Playoffs 2nd Prize, and 4-day InnoX ROS robot.</p>
+          </div>
+        </div>
+        <div class="col-span-7 sticky top-24 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-md">
+          <img id="story-img" src="https://lh3.googleusercontent.com/aida/ALJJyrAvECbh0BuFU-QJkldYPYi7j2bSIoVFHFEE5VGUU4wlTpRbrBw3dcsd2u3_Na3qUSz9beEu9EApWfSl5QbJbAouQqQ5cqLmU7ZG1a5hBQb8FZ4zukEOzjF2vrGrsUsWHKrmz1A6pKSqJrTzqizFbQ0_C9ykwRYdavQ-pBZLJGz4dzELYqFvbofUPZS5vMmCs8aKWoSoCBv1cbHWyAoILnsXamIobyGlYUQrizm51FCKmZZHAAHirb8" alt="Sticky storytelling figure" class="w-full aspect-video object-cover rounded-md">
+          <div class="flex items-center justify-between pt-md">
+            <span class="font-v3-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Click chapters on the left to transition figure</span>
+            <a href="../iter03-project-detail/PnetSIRENCaseStudy.html" class="font-v3-sans text-label-lg text-light-primary dark:text-dark-primary hover:underline">Open Full Case Study →</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="experience" class="max-w-7xl mx-auto px-xl py-2xl grid grid-cols-2 gap-xl">
+        <div>
+          <h2 class="font-v3-serif text-headline-md mb-sm">Experience &amp; Teaching</h2>
+          <p class="font-v3-sans text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Algorithm Engineering Intern at Beijing Smartbooks Technology (Embraer PHM briefing); Teaching Assistant for 150-slide aerospace curriculum.</p>
+        </div>
+        <div>
+          <h2 class="font-v3-serif text-headline-md mb-sm">Beyond Academics</h2>
+          <p class="font-v3-sans text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Alpine skiing in British Columbia, competitive soccer, and outdoor exploration.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer id="contact" class="max-w-7xl w-full mx-auto px-xl py-xl border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between font-v3-mono text-mono-sm">
+      <a href="mailto:tommyxjl@student.ubc.ca" class="text-light-primary dark:text-dark-primary">tommyxjl@student.ubc.ca</a>
+      <span>github.com/tommy-xjl · Vancouver, BC</span>
+    </footer>
+  </div>
+  <script>
+    document.querySelectorAll('.story-step').forEach(s => s.addEventListener('click', () => {
+      document.getElementById('story-img').src = s.dataset.img;
+    }));
+    document.getElementById('v3-theme').addEventListener('click', () => document.documentElement.classList.toggle('dark'));
+  </script>
+
+
+</body></html>

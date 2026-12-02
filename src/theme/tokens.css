@@ -1,0 +1,108 @@
+:root {
+  /* Concept C Canonical Light Mode Palette (docs/design-references/concept_c_interactive_physics_experience.md) */
+  --color-primary: #005c55;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #0f766e;
+  --color-on-primary-container: #a3faef;
+  --color-secondary: #466460;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #c5e6e1;
+  --color-on-secondary-container: #173532;
+  --color-tertiary: #7f4025;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #ffdbce;
+  --color-on-tertiary-container: #370e00;
+  --color-surface: #f7faf8;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f1f4f3;
+  --color-surface-container: #ebefed;
+  --color-surface-container-high: #e5e9e7;
+  --color-on-surface: #181c1c;
+  --color-on-surface-variant: #3e4947;
+  --color-outline: #6e7977;
+  --color-outline-variant: #bdc9c6;
+  --color-error: #ba1a1a;
+  --color-on-error: #ffffff;
+
+  /* Concept C Dark Stage & Immersive Hero Tokens (Invariant across global Light/Dark modes) */
+  --color-lab-surface: #101414;
+  --color-on-lab-surface: #e0e3e1;
+  --color-lab-accent: #80d5cb;
+  --color-lab-trajectory: #ffb598;
+  --hero-dark-base: #101414;
+  --hero-dark-green: #173532;
+  --hero-dark-secondary: #466460;
+  --hero-accent: #80d5cb;
+  --hero-trajectory: #ffb598;
+  --hero-ink: #f7faf8;
+  --hero-ink-muted: #e0e3e1;
+
+  /* Typography Families (V2 Starting Point) */
+  --font-serif: 'Newsreader', Georgia, serif;
+  --font-sans: 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Centralized Fluid Layout & Spacing Tokens */
+  --layout-max-width: 136rem;
+  --layout-gutter: clamp(1.25rem, 4.5vw, 5.5rem);
+  --section-py: clamp(3.25rem, 6.5svh, 5.75rem);
+  --hero-min-height: clamp(31rem, 84svh, 64rem);
+  --hero-pt: clamp(5.25rem, 10.5svh, 8.25rem);
+  --hero-pb: clamp(2rem, 4.5svh, 3.5rem);
+  --header-offset: clamp(4.5rem, 8svh, 6rem);
+
+  /* Centralized Fluid Typography Tokens */
+  --text-hero-eyebrow: clamp(0.6875rem, 0.62rem + 0.22vw, 0.8125rem);
+  --text-hero-display: clamp(3.25rem, min(2rem + 5.6vw, 12svh), 8.25rem);
+  --text-hero-intro: clamp(1rem, 0.88rem + 0.48vw, 1.375rem);
+  --text-section-heading: clamp(1.75rem, 1.25rem + 1.45vw, 2.75rem);
+
+  /* Motion Tokens */
+  --duration-state: 180ms;
+  --duration-surface: 320ms;
+  --ease-surface: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.dark,
+[data-theme='dark'] {
+  /* Iteration 03 Obsidian-Teal Dark Mode Companion Tokens (docs/design.md) */
+  --color-primary: #76d7cb;
+  --color-on-primary: #003732;
+  --color-primary-container: #0f766e;
+  --color-on-primary-container: #a3faef;
+  --color-secondary: #accdc8;
+  --color-on-secondary: #173532;
+  --color-secondary-container: #2a4744;
+  --color-on-secondary-container: #c5e6e1;
+  --color-tertiary: #ffb598;
+  --color-on-tertiary: #552007;
+  --color-tertiary-container: #7f4025;
+  --color-on-tertiary-container: #ffdbce;
+  --color-surface: #0e1514;
+  --color-surface-container-lowest: #0a100f;
+  --color-surface-container-low: #161f1e;
+  --color-surface-container: #1d2726;
+  --color-on-surface: #e2eae8;
+  --color-on-surface-variant: #b8c7c4;
+  --color-outline: #889794;
+  --color-outline-variant: #2c3b39;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-state: 0.01ms;
+    --duration-surface: 0.01ms;
+  }
+
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

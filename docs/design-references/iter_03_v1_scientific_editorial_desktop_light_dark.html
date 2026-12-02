@@ -1,0 +1,318 @@
+<!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iter 03 · V1 Scientific Editorial — Jialiang (Tommy) Xie</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#005C55',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F766E',
+        'light-on-primary-container': '#A3FAEF',
+        'light-secondary': '#466460',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C5E6E1',
+        'light-on-secondary-container': '#173532',
+        'light-tertiary': '#7F4025',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCE',
+        'light-on-tertiary-container': '#370E00',
+        'light-background': '#F7FAF8',
+        'light-on-background': '#181C1C',
+        'light-surface': '#F7FAF8',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F3',
+        'light-surface-container': '#EBEFED',
+        'light-on-surface': '#181C1C',
+        'light-on-surface-variant': '#3E4947',
+        'light-outline': '#6E7977',
+        'light-outline-variant': '#BDC9C6',
+        'dark-primary': '#76D7CB',
+        'dark-on-primary': '#003732',
+        'dark-primary-container': '#0F766E',
+        'dark-on-primary-container': '#A3FAEF',
+        'dark-secondary': '#ACCDC8',
+        'dark-on-secondary': '#173532',
+        'dark-secondary-container': '#2A4744',
+        'dark-on-secondary-container': '#C5E6E1',
+        'dark-tertiary': '#FFB598',
+        'dark-on-tertiary': '#552007',
+        'dark-tertiary-container': '#7F4025',
+        'dark-on-tertiary-container': '#FFDBCE',
+        'dark-background': '#0E1514',
+        'dark-on-background': '#E2EAE8',
+        'dark-surface': '#0E1514',
+        'dark-surface-container-lowest': '#0A100F',
+        'dark-surface-container-low': '#161F1E',
+        'dark-surface-container': '#1D2726',
+        'dark-on-surface': '#E2EAE8',
+        'dark-on-surface-variant': '#B8C7C4',
+        'dark-outline': '#889794',
+        'dark-outline-variant': '#2C3B39',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Source Serif 4"', 'sans-serif'],
+        'headline': ['"Source Serif 4"', 'sans-serif'],
+        'title': ['"IBM Plex Sans"', 'sans-serif'],
+        'body': ['"IBM Plex Sans"', 'sans-serif'],
+        'label': ['"IBM Plex Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-1.0px', fontWeight: '600' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'title-lg': ['19px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '320ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Source+Serif+4:ital,wght@0,500;0,600;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .dot-matrix-bg { background-image: radial-gradient(rgba(0, 92, 85, 0.14) 1px, transparent 1px); background-size: 24px 24px; }
+    .dark .dot-matrix-bg { background-image: radial-gradient(rgba(118, 215, 203, 0.12) 1px, transparent 1px); }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface antialiased dot-matrix-bg transition-colors duration-surface-enter">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Conventional Google Research-Style Header -->
+    <header class="sticky top-0 z-30 bg-light-surface/95 dark:bg-dark-surface/95 border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-7xl mx-auto px-xl py-md flex items-center justify-between">
+        <a href="#hero" class="flex items-baseline gap-sm">
+          <span data-design-text-token="title-lg" class="font-display text-title-lg text-light-on-surface dark:text-dark-on-surface">Jialiang (Tommy) Xie</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">UBC · CS &amp; Physics</span>
+        </a>
+        <nav aria-label="Primary" class="flex items-center gap-lg">
+          <a href="#about" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">About</a>
+          <a href="#projects" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">Projects</a>
+          <a href="#experience" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">Experience</a>
+          <a href="#beyond" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">Interests</a>
+          <a href="#contact" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">Contact</a>
+          <button id="theme-toggle" type="button" aria-label="Toggle Light and Dark Mode" class="inline-flex items-center gap-xs bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-md py-xs rounded-full">
+            <span class="material-symbols-outlined text-body-md text-light-primary dark:text-dark-primary" aria-hidden="true">contrast</span>
+            <span id="theme-text" data-design-text-token="mono-sm" class="font-mono text-mono-sm">Light</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- 01 — IMMERSIVE HERO WITH 3 SWITCHABLE SCIENTIFIC SCENES -->
+      <section id="hero" class="max-w-7xl mx-auto px-xl py-2xl border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="grid grid-cols-12 gap-xl items-center">
+          <div class="col-span-6 flex flex-col gap-lg">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tertiary dark:text-dark-tertiary">UNIVERSITY OF BRITISH COLUMBIA · B.SC. CS &amp; PHYSICS (2029)</span>
+            <h1 data-design-text-token="display-xl" class="font-display text-display-xl text-light-on-surface dark:text-dark-on-surface text-balance">
+              Exploring the intersection of computation, physics, and the physical world.
+            </h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty">
+              I am Jialiang (Tommy) Xie—an undergraduate researcher and engineer focused on physics-informed machine learning, autonomous robotics, and scientific computing.
+            </p>
+            <div class="flex items-center gap-md">
+              <a href="#projects" class="bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-lg py-sm rounded-full font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">Explore Selected Work</a>
+              <a href="#contact" class="bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-primary dark:text-dark-primary px-lg py-sm rounded-full font-label text-label-lg">Curriculum Vitae</a>
+            </div>
+          </div>
+
+          <!-- Switchable Scientific Hero Scene Stage -->
+          <div class="col-span-6 flex flex-col gap-md">
+            <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-md flex flex-col gap-sm">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-xs" role="tablist" aria-label="Hero Scientific Scenes">
+                  <button type="button" data-scene="physics" class="scene-tab bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-md py-xs rounded-full font-mono text-mono-sm">01 · Physics</button>
+                  <button type="button" data-scene="engineering" class="scene-tab bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant px-md py-xs rounded-full font-mono text-mono-sm">02 · Engineering</button>
+                  <button type="button" data-scene="computation" class="scene-tab bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant px-md py-xs rounded-full font-mono text-mono-sm">03 · Computation</button>
+                </div>
+              </div>
+              <div class="relative overflow-hidden rounded-md border border-light-outline-variant dark:border-dark-outline-variant">
+                <img id="hero-scene-img" src="https://lh3.googleusercontent.com/aida/ALJJyrAuAwE29Un1BboEO1RhgpKDXkHq6DdGkxJdqUTXXJVP2gD42cNUNiCIjUA_syRj4Rp2WRwg8dBj7JPQajrZaE86YvF1Xf6AYhuKpU1D_gp2jBa0QjCv5-OcBRuPzMfnQbao4AlB2n5t4mdVWOoLHoGZjeZv66E916ldTJyTGzguI2lHtTii-MFqduoihNqiRIpQLLfrmnzV8BQoywQNE6OBit2MsRU9n_Y8hfRehonbZM6m_hQ5PiuHcb0" alt="Scientific visualization of quantum probability orbitals" class="w-full aspect-video object-cover transition-opacity duration-surface-enter">
+              </div>
+              <div class="flex items-center justify-between pt-xs">
+                <span id="hero-scene-caption" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Scene 01 — Quantum matter, probability density &amp; physical principles.</span>
+                <span id="hero-scene-idx" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tertiary dark:text-dark-tertiary">1 / 3</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 — PERSONAL INTRO & ACADEMIC BACKGROUND -->
+      <section id="about" class="max-w-7xl mx-auto px-xl py-2xl border-b border-light-outline-variant dark:border-dark-outline-variant grid grid-cols-12 gap-xl">
+        <div class="col-span-4 flex flex-col gap-sm">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tertiary dark:text-dark-tertiary">ABOUT &amp; RESEARCH INTERESTS</span>
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg">Academic Foundation</h2>
+        </div>
+        <div class="col-span-8 grid grid-cols-2 gap-xl">
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+            Pursuing a Combined Major in Computer Science and Physics at UBC (Vancouver, BC). My coursework spans CPSC 110, 121, 210, Multivariable Calculus, Linear Algebra, and Intermediate Mechanics.
+          </p>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+            My research interests sit at the boundary of Physical AI, physics-informed neural networks, robotics, control systems, and scientific computing—building toward graduate research and engineering R&amp;D.
+          </p>
+        </div>
+      </section>
+
+      <!-- 03 — SELECTED PROJECTS (EDITORIAL PREVIEWS -> DETAIL PAGE) -->
+      <section id="projects" class="max-w-7xl mx-auto px-xl py-2xl border-b border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-xl">
+        <div class="flex items-end justify-between">
+          <div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tertiary dark:text-dark-tertiary">SELECTED WORK</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg">Engineering &amp; Research Case Studies</h2>
+          </div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Click any study for full methodology</span>
+        </div>
+
+        <div class="grid grid-cols-12 gap-lg">
+          <article class="col-span-6 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-lg flex flex-col justify-between gap-md">
+            <div class="flex flex-col gap-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAvECbh0BuFU-QJkldYPYi7j2bSIoVFHFEE5VGUU4wlTpRbrBw3dcsd2u3_Na3qUSz9beEu9EApWfSl5QbJbAouQqQ5cqLmU7ZG1a5hBQb8FZ4zukEOzjF2vrGrsUsWHKrmz1A6pKSqJrTzqizFbQ0_C9ykwRYdavQ-pBZLJGz4dzELYqFvbofUPZS5vMmCs8aKWoSoCBv1cbHWyAoILnsXamIobyGlYUQrizm51FCKmZZHAAHirb8" alt="CFD aerodynamic streamlines" class="w-full aspect-video object-cover rounded-sm">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tertiary dark:text-dark-tertiary tabular-nums">PHYSICAL AI · 3,880+ FEA CASES · 84% ACCURACY</span>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md">PnetSIREN &amp; 3D Geodesic CNN</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                Condition-aware neural surrogates with asymmetric penalty loss (R² &gt; 0.70) and Poly-cube GCNN + PGD shape optimization across 21 PCA modes.
+              </p>
+            </div>
+            <a href="../iter03-project-detail/PnetSIRENCaseStudy.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline">Read Full Case Study →</a>
+          </article>
+
+          <article class="col-span-6 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-lg flex flex-col justify-between gap-md">
+            <div class="flex flex-col gap-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD1sc0D98ijeafsIanqSxdkmf4w-i7QWaizJPMN-AA5a17iYfOWTIu12l_-cROxRtPAPLl2NCkhWSzwvCpqRF4Bn0_KRsxYjWAsSjhGKPBa0KfdSkMh3EehDf6LadydoYEucmIsMKMIhLX8c1vm5ut78H81qORxaXsm3l3b5iAZc14xqi3RIu5c4ltL15YLwaPl6EpGRxwE8i8mghxtys-1OyP7ozH4pNyFuKHb1SxF_dmF1N1-_hviRI67" alt="Autoclave Navier-Stokes PINN" class="w-full aspect-video object-cover rounded-sm">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums">MULTIPHYSICS PINN · 6.52% LOOCV ERROR</span>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md">Composite Autoclave Navier-Stokes PINN</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+                Coupled 2D Navier-Stokes and thermal energy inversion using Adam + L-BFGS two-stage optimization from sparse physical sensors.
+              </p>
+            </div>
+            <a href="../iter03-project-detail/PnetSIRENCaseStudy.html" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline">Read Full Case Study →</a>
+          </article>
+        </div>
+
+        <div class="grid grid-cols-2 gap-lg">
+          <article class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-lg flex flex-col gap-xs">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">WEBGL · 20MB CAD</span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg">Siemens SGT-700 Browser CFD Viewer</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Zero-dependency WebGL + occt-import-js cross-section slicing and streamline rendering.</p>
+          </article>
+          <article class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-lg flex flex-col gap-xs">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">ALGORITHMS · FULL-STACK</span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg">EduScheduler Heuristic Engine</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">8 relational schemas, 30-minute constraint solver, and standalone @yao-pkg/pkg executable.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 04 — EXPERIENCE & PERSONAL INTERESTS -->
+      <section id="experience" class="max-w-7xl mx-auto px-xl py-2xl border-b border-light-outline-variant dark:border-dark-outline-variant grid grid-cols-12 gap-xl">
+        <div class="col-span-6 flex flex-col gap-md">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tertiary dark:text-dark-tertiary">EXPERIENCE &amp; LEADERSHIP</span>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md">Research, Industry &amp; Robotics</h2>
+          <div class="flex flex-col gap-md">
+            <div class="border-l-2 border-light-primary dark:border-dark-primary pl-md">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums">MAY 2026 – AUG 2026</span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg">Algorithm Engineering Intern · Smartbooks Technology</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Delivered English PHM &amp; digital twin briefing to Embraer (Brazil); engineered PnetSIREN, GCNN, and PINN pipelines.</p>
+            </div>
+            <div class="border-l-2 border-light-outline-variant dark:border-dark-outline-variant pl-md">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">2022 – 2024</span>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg">Space-Tech TA · Aerospace Club · FRC · InnoX</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">150-slide aerospace curriculum TA; 190+ member Aerospace Club President (Mars UAV); FRC 2nd Prize; InnoX ROS Lead.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="beyond" class="col-span-6 flex flex-col gap-md">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-tertiary dark:text-dark-tertiary">PERSONAL INTERESTS</span>
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md">Skiing, Soccer &amp; British Columbia</h2>
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrByXqKJTi5NTphyAdFeb9oo-f-kxA1ph-J0Ia8YTB5u3EWX8BUfbe8f2zRL_2EiwuCrrdrNSpRuRFTHKG-isVT_eYJOr1NatxSFBWozQ4SOD8oUHEP2viWopWiMPUqtVZ-go5LI7DyrCym3LHaxqhpjkUhjhT738o9ItGXKm8ICCB_hQm1n1tsbWnfb-5pkLNgXMxJzsIJ0WxiaE9FOrxEZyNDJHD23y7AZKK3gihT-KWwT1E2bZDT9G3Xe" alt="Alpine ski tracks in British Columbia" class="w-full h-44 object-cover rounded-md border border-light-outline-variant dark:border-dark-outline-variant">
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+            Outside the lab, I ski coastal mountains across British Columbia, play soccer, and explore new outdoor trails.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- 05 — CONTACT -->
+    <footer id="contact" class="max-w-7xl w-full mx-auto px-xl py-xl flex items-center justify-between">
+      <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Jialiang (Tommy) Xie · Vancouver, BC</span>
+      <div class="flex items-center gap-lg">
+        <a href="mailto:tommyxjl@student.ubc.ca" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary dark:text-dark-primary hover:underline">tommyxjl@student.ubc.ca</a>
+        <a href="https://github.com/tommy-xjl" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">GitHub</a>
+        <a href="https://linkedin.com/in/jialiang-xie-b3b8a0389" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant">LinkedIn</a>
+      </div>
+    </footer>
+  </div>
+
+  <script data-stitch-original-script="288b962dc1e957a7===../../images/hero_scene_physics.jpg|||b144cf1122e80de1===../../images/hero_scene_engineering.jpg|||9cd6adda9cd34cd3===../../images/hero_scene_computation.jpg">
+    const scenes = {
+      physics: { img: 'https://lh3.googleusercontent.com/aida/ALJJyrAuAwE29Un1BboEO1RhgpKDXkHq6DdGkxJdqUTXXJVP2gD42cNUNiCIjUA_syRj4Rp2WRwg8dBj7JPQajrZaE86YvF1Xf6AYhuKpU1D_gp2jBa0QjCv5-OcBRuPzMfnQbao4AlB2n5t4mdVWOoLHoGZjeZv66E916ldTJyTGzguI2lHtTii-MFqduoihNqiRIpQLLfrmnzV8BQoywQNE6OBit2MsRU9n_Y8hfRehonbZM6m_hQ5PiuHcb0', cap: 'Scene 01 — Quantum matter, probability density & physical principles.', idx: '1 / 3' },
+      engineering: { img: 'https://lh3.googleusercontent.com/aida/ALJJyrC5Qi0YZJ_zCwz3Dy6wYNoyW3XdOeO54sIhOeXSaL1_F0UlbhiWjcO_XYAfFX6EoQPYZkZSiTZvXlHBcJAvrNnRl3iEbeZ2xqgpBq8i8vNHE_g3bLguZQV7FlwoEhGa3_IArp43ZXWuWk3KBMn8UaefGRcrJTMCt1AOK8N4353AuQ_EjoS86bEBD4jgRdRkhLoZgZvyoPcT43X4Api2GtXz-oxavtMcRGQ6IegIdMRrdF4nGyZHheAnkXPf4oLW9g', cap: 'Scene 02 — Robotics kinematics, control systems & physical hardware.', idx: '2 / 3' },
+      computation: { img: 'https://lh3.googleusercontent.com/aida/ALJJyrA9s0Dpzq8mkb5GQCpesLaSErvWFs79Y0HL6AGzrcCnmYcMCUlNMsQ1SjmYE98YJ4LCMAC8_JPrZuGqJJMzfpL6Pxd9jz1lof4fOpUg2mP8AZmTTGef8PjdN6uRJmjn1HYqlTqIYH_TZVT82DxmW1nEe-LOMiOC44vOhdH6Twuefqucfv997_teknJ5RFpC9QExVpAfzz1RD8SEVdxTqbJfNLCBGID0SZPyQdDdeWhVMerd5_hYuj94rxTnbpD0cg', cap: 'Scene 03 — Vector fields, numerical PDEs & Physical AI.', idx: '3 / 3' }
+    };
+    document.querySelectorAll('.scene-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const s = scenes[btn.dataset.scene];
+        document.getElementById('hero-scene-img').src = s.img;
+        document.getElementById('hero-scene-caption').textContent = s.cap;
+        document.getElementById('hero-scene-idx').textContent = s.idx;
+        document.querySelectorAll('.scene-tab').forEach(b => {
+          const active = b === btn;
+          b.className = active
+            ? 'scene-tab bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-md py-xs rounded-full font-mono text-mono-sm'
+            : 'scene-tab bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant px-md py-xs rounded-full font-mono text-mono-sm';
+        });
+      });
+    });
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      const dark = document.documentElement.classList.toggle('dark');
+      document.getElementById('theme-text').textContent = dark ? 'Dark' : 'Light';
+    });
+  </script>
+
+
+</body></html>

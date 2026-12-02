@@ -1,0 +1,188 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iteration 03 — Five Interaction Studies (A–E)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#005C55',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F766E',
+        'light-on-primary-container': '#A3FAEF',
+        'light-secondary': '#466460',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C5E6E1',
+        'light-on-secondary-container': '#173532',
+        'light-tertiary': '#7F4025',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCE',
+        'light-on-tertiary-container': '#370E00',
+        'light-background': '#F7FAF8',
+        'light-on-background': '#181C1C',
+        'light-surface': '#F7FAF8',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F3',
+        'light-surface-container': '#EBEFED',
+        'light-on-surface': '#181C1C',
+        'light-on-surface-variant': '#3E4947',
+        'light-outline': '#6E7977',
+        'light-outline-variant': '#BDC9C6',
+        'dark-primary': '#76D7CB',
+        'dark-on-primary': '#003732',
+        'dark-primary-container': '#0F766E',
+        'dark-on-primary-container': '#A3FAEF',
+        'dark-secondary': '#ACCDC8',
+        'dark-on-secondary': '#173532',
+        'dark-secondary-container': '#2A4744',
+        'dark-on-secondary-container': '#C5E6E1',
+        'dark-tertiary': '#FFB598',
+        'dark-on-tertiary': '#552007',
+        'dark-tertiary-container': '#7F4025',
+        'dark-on-tertiary-container': '#FFDBCE',
+        'dark-background': '#0E1514',
+        'dark-on-background': '#E2EAE8',
+        'dark-surface': '#0E1514',
+        'dark-surface-container-lowest': '#0A100F',
+        'dark-surface-container-low': '#161F1E',
+        'dark-surface-container': '#1D2726',
+        'dark-on-surface': '#E2EAE8',
+        'dark-on-surface-variant': '#B8C7C4',
+        'dark-outline': '#889794',
+        'dark-outline-variant': '#2C3B39',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Source Serif 4"', 'sans-serif'],
+        'headline': ['"Source Serif 4"', 'sans-serif'],
+        'title': ['"IBM Plex Sans"', 'sans-serif'],
+        'body': ['"IBM Plex Sans"', 'sans-serif'],
+        'label': ['"IBM Plex Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-1.0px', fontWeight: '600' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'title-lg': ['19px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '320ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=Source+Serif+4:wght@500;600&amp;display=swap" rel="stylesheet">
+</head>
+<body class="bg-light-surface text-light-on-surface p-xl antialiased">
+  <div class="max-w-5xl mx-auto flex flex-col gap-xl">
+    <header class="border-b border-light-outline-variant pb-md flex items-end justify-between">
+      <div>
+        <span class="font-mono text-mono-sm text-light-tertiary">ITERATION 03 · INTERACTION STUDIES (A–E)</span>
+        <h1 class="font-display text-headline-lg">Five Interaction Studies Within Concept C</h1>
+      </div>
+      <div class="flex gap-xs" role="tablist">
+        <button type="button" data-study="A" class="st-tab bg-light-primary text-light-on-primary px-md py-xs rounded-full font-mono text-mono-sm">A · Hero Scene</button>
+        <button type="button" data-study="B" class="st-tab bg-light-surface-container-low px-md py-xs rounded-full font-mono text-mono-sm">B · Background</button>
+        <button type="button" data-study="C" class="st-tab bg-light-surface-container-low px-md py-xs rounded-full font-mono text-mono-sm">C · Scroll</button>
+        <button type="button" data-study="D" class="st-tab bg-light-surface-container-low px-md py-xs rounded-full font-mono text-mono-sm">D · Project Open</button>
+        <button type="button" data-study="E" class="st-tab bg-light-surface-container-low px-md py-xs rounded-full font-mono text-mono-sm">E · Theme</button>
+      </div>
+    </header>
+
+    <section id="study-content" class="grid grid-cols-3 gap-lg"></section>
+  </div>
+
+  <script>
+    const studies = {
+      A: [
+        { title: 'A1 · Pill Carousel Crossfade', desc: 'Clean Google Labs-style pill tabs crossfade between Physics, Engineering, and Computation scenes in 280ms.', tag: 'LOW COMPLEXITY · ACCESSIBLE' },
+        { title: 'A2 · Swipe / Drag Stage', desc: 'Pointer-drag or touch-swipe across the hero artwork frame with spring snap to the next scientific scene.', tag: 'MEDIUM · TOUCH-FRIENDLY' },
+        { title: 'A3 · Shared-Element Caption', desc: 'Artwork and editorial caption animate together horizontally while keeping CTA buttons anchored.', tag: 'MEDIUM · FRAMER MOTION' }
+      ],
+      B: [
+        { title: 'B1 · Static Dot Matrix', desc: 'Zero-motion 24px low-contrast scientific paper dot matrix. Zero battery cost, maximum readability.', tag: 'ZERO COST · DEFAULT REDUCED MOTION' },
+        { title: 'B2 · Cursor-Responsive Lattice', desc: 'Subtle local opacity/scale shift on nearby lattice dots within 120px of the pointer.', tag: 'LOW–MEDIUM · CANVAS/CSS' },
+        { title: 'B3 · Scroll-Linked Coordinate', desc: 'Background grid ticks translate gently (0.15x) on scroll, evoking scientific instrumentation.', tag: 'LOW · CSS SCROLL-TIMELINE' }
+      ],
+      C: [
+        { title: 'C1 · Progressive Stagger', desc: 'Headlines, prose, and project plates fade + rise 16px via IntersectionObserver as they enter viewport.', tag: 'LOW · INTERSECTION OBSERVER' },
+        { title: 'C2 · Sticky Visual Chaptering', desc: 'Left-hand project chapters scroll while the right-hand high-res figure frame stays sticky and crossfades.', tag: 'MEDIUM · GOOGLE RESEARCH STYLE' },
+        { title: 'C3 · Editorial Rule Unfurl', desc: '1px section dividers expand smoothly from left to right as each section becomes active.', tag: 'LOW · GPU TRANSFORM' }
+      ],
+      D: [
+        { title: 'D1 · Shared-Element Card Morph', desc: 'Homepage project card image & title expand smoothly into the Case Study detail header.', tag: 'MEDIUM · MOTION LAYOUTID' },
+        { title: 'D2 · Editorial Sheet Slide-Up', desc: 'Project detail page slides cleanly up over the homepage while preserving browser URL routing.', tag: 'LOW–MEDIUM · REACT ROUTER' },
+        { title: 'D3 · Instant Route + Fade', desc: 'Fast 180ms crossfade between homepage preview and independent Case Study route.', tag: 'LOWEST COMPLEXITY · FASTEST' }
+      ],
+      E: [
+        { title: 'E1 · Tonal Crossfade (180ms)', desc: 'Smooth CSS variable transition between Light Alabaster and Dark Obsidian-Teal.', tag: 'LOW · ACCESSIBLE DEFAULT' },
+        { title: 'E2 · Circular Aperture Reveal', desc: 'View Transitions API circular clip-path expanding from the theme button across the viewport.', tag: 'MEDIUM · VIEW TRANSITIONS API' },
+        { title: 'E3 · Ground / Excited State', desc: 'Subtle energy-state label shift (E₀ ↔ E₁) paired with restrained surface color transition.', tag: 'LOW · SCIENTIFIC IDENTITY' }
+      ]
+    };
+
+    function renderStudy(key) {
+      const container = document.getElementById('study-content');
+      container.innerHTML = studies[key].map(item => `
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-lg flex flex-col justify-between gap-md">
+          <div class="flex flex-col gap-sm">
+            <span class="font-mono text-mono-sm text-light-tertiary">${item.tag}</span>
+            <h3 class="font-display text-headline-md">${item.title}</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant">${item.desc}</p>
+          </div>
+          <div class="h-1 w-12 bg-light-primary rounded-full"></div>
+        </article>
+      `).join('');
+    }
+
+    document.querySelectorAll('.st-tab').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('.st-tab').forEach(t => {
+        const act = t === b;
+        t.className = act ? 'st-tab bg-light-primary text-light-on-primary px-md py-xs rounded-full font-mono text-mono-sm' : 'st-tab bg-light-surface-container-low px-md py-xs rounded-full font-mono text-mono-sm';
+      });
+      renderStudy(b.dataset.study);
+    }));
+    renderStudy('A');
+  </script>
+
+
+</body></html>
