@@ -1,4 +1,4 @@
-import { useState, type KeyboardEvent } from 'react'
+import { useState, type KeyboardEvent, type MouseEvent } from 'react'
 import { HERO_SCENES, type HeroScene, type HeroSceneId } from '../../data/heroScenes'
 import { PROFILE, type ProfileData } from '../../data/profile'
 import { HeroSceneVisual } from './HeroSceneVisual'
@@ -9,6 +9,7 @@ export interface HeroProps {
   initialSceneId?: HeroSceneId
   projectsHref?: string
   projectsLabel?: string
+  onExploreProjects?: () => void
 }
 
 /**
@@ -21,6 +22,7 @@ export function Hero({
   initialSceneId = 'physics',
   projectsHref = '#projects',
   projectsLabel = 'Explore my work',
+  onExploreProjects,
 }: HeroProps) {
   const [activeSceneId, setActiveSceneId] = useState<HeroSceneId>(initialSceneId)
 
@@ -87,6 +89,12 @@ export function Hero({
           <div className="mt-[clamp(1.5rem,3.6svh,2.25rem)]">
             <a
               href={projectsHref}
+              onClick={(event: MouseEvent<HTMLAnchorElement>) => {
+                if (onExploreProjects && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+                  event.preventDefault()
+                  onExploreProjects()
+                }
+              }}
               className="inline-flex items-center justify-center rounded-full bg-hero-ink px-8 py-3.5 text-sm font-medium text-hero-green transition-colors duration-150 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lab-accent sm:text-[15px]"
             >
               {projectsLabel}

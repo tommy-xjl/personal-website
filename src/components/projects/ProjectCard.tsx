@@ -1,13 +1,16 @@
 import type { ProjectItem } from '../../data/projects'
+import { getProjectPath } from '../../router/hashRouter'
 
 export interface ProjectCardProps {
   project: ProjectItem
 }
 
 /**
- * Reusable card displaying a single typed ProjectItem without coupling to layout grids or routing.
+ * Reusable card displaying a single typed ProjectItem linked to its hash-routed detail page.
  */
 export function ProjectCard({ project }: ProjectCardProps) {
+  const detailPath = getProjectPath(project.slug)
+
   return (
     <article className="flex h-full flex-col rounded-xl border border-outline-variant bg-surface-lowest p-6">
       <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs text-on-surface-variant">
@@ -16,7 +19,12 @@ export function ProjectCard({ project }: ProjectCardProps) {
       </div>
 
       <h3 className="mt-3 font-sans text-xl font-semibold tracking-tight text-on-surface">
-        {project.title}
+        <a
+          href={detailPath}
+          className="transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        >
+          {project.title}
+        </a>
       </h3>
 
       <p className="mt-1 font-mono text-xs text-primary">Status: {project.status}</p>
@@ -53,21 +61,30 @@ export function ProjectCard({ project }: ProjectCardProps) {
         ))}
       </ul>
 
-      {project.links && project.links.length > 0 && (
-        <div className="mt-4 flex flex-wrap gap-3 border-t border-outline-variant pt-4">
-          {project.links.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              target="_blank"
-              rel="noreferrer"
-              className="font-mono text-xs font-medium text-primary underline underline-offset-4 transition-colors hover:text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-            >
-              {link.label}
-            </a>
-          ))}
-        </div>
-      )}
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-outline-variant pt-4">
+        <a
+          href={detailPath}
+          className="font-mono text-xs font-medium text-primary transition-colors hover:text-on-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        >
+          View project details →
+        </a>
+
+        {project.links && project.links.length > 0 && (
+          <div className="flex flex-wrap gap-3">
+            {project.links.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                target="_blank"
+                rel="noreferrer"
+                className="font-mono text-xs font-medium text-on-surface-variant underline underline-offset-4 transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
     </article>
   )
 }
