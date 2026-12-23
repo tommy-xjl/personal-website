@@ -7,8 +7,10 @@ export interface HeaderProps {
 export type HeaderTone = 'dark' | 'light'
 
 const NAV_ITEMS = [
-  { label: 'About', href: '#about' },
   { label: 'Projects', href: '#projects' },
+  { label: 'About', href: '#about' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'Resume', href: '#resume' },
   { label: 'Contact', href: '#contact' },
 ] as const
 
@@ -114,7 +116,7 @@ export function Header({ brandName }: HeaderProps) {
 
         <nav
           aria-label="Primary"
-          className="hidden items-center gap-[clamp(1rem,2.5vw,2.5rem)] min-[380px]:flex"
+          className="hidden items-center gap-[clamp(1rem,2.5vw,2.25rem)] sm:flex"
         >
           {NAV_ITEMS.map((item) => (
             <a
@@ -133,7 +135,7 @@ export function Header({ brandName }: HeaderProps) {
           aria-controls="mobile-primary-nav"
           aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
           onClick={() => setMenuOpen((prev) => !prev)}
-          className={`inline-flex cursor-pointer items-center gap-2 rounded-full border bg-transparent px-3.5 py-1.5 font-mono text-xs font-medium opacity-100 transition-colors duration-[var(--duration-state)] focus-visible:outline-2 focus-visible:outline-offset-2 min-[380px]:hidden ${menuToggleClass}`}
+          className={`inline-flex cursor-pointer items-center gap-2 rounded-full border bg-transparent px-3.5 py-1.5 font-mono text-xs font-medium opacity-100 transition-colors duration-[var(--duration-state)] focus-visible:outline-2 focus-visible:outline-offset-2 sm:hidden ${menuToggleClass}`}
         >
           <span>{menuOpen ? 'Close' : 'Menu'}</span>
         </button>
@@ -143,7 +145,7 @@ export function Header({ brandName }: HeaderProps) {
         <nav
           id="mobile-primary-nav"
           aria-label="Mobile primary"
-          className="layout-frame min-[380px]:hidden"
+          className="layout-frame sm:hidden"
         >
           <div
             className={`flex flex-col gap-1 rounded-2xl border p-3 ${
