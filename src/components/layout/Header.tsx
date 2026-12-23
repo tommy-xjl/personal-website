@@ -1,25 +1,28 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type MouseEvent } from 'react'
+import type { HomeSectionId } from '../../router/hashRouter'
 
 export interface HeaderProps {
   brandName: string
+  routeKey?: string
+  onNavigateSection?: (sectionId: HomeSectionId) => void
 }
 
 export type HeaderTone = 'dark' | 'light'
 
-const NAV_ITEMS = [
-  { label: 'Projects', href: '#projects' },
-  { label: 'About', href: '#about' },
-  { label: 'Experience', href: '#experience' },
-  { label: 'Resume', href: '#resume' },
-  { label: 'Contact', href: '#contact' },
-] as const
+const NAV_ITEMS: readonly { label: string; sectionId: HomeSectionId; href: string }[] = [
+  { label: 'Projects', sectionId: 'projects', href: '#projects' },
+  { label: 'About', sectionId: 'about', href: '#about' },
+  { label: 'Experience', sectionId: 'experience', href: '#experience' },
+  { label: 'Resume', sectionId: 'resume', href: '#resume' },
+  { label: 'Contact', sectionId: 'contact', href: '#contact' },
+]
 
 /**
  * Floating transparent navigation fixed at the top of the viewport.
  * Adapts foreground ink colors to match the underlying section's surface tone
  * while remaining completely transparent and fully opaque on text/controls.
  */
-export function Header({ brandName }: HeaderProps) {
+export function Header({ brandName, routeKey = 'home', onNavigateSection }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [tone, setTone] = useState<HeaderTone>('dark')
   const headerRef = useRef<HTMLElement>(null)
@@ -76,7 +79,7 @@ export function Header({ brandName }: HeaderProps) {
         window.cancelAnimationFrame(frameId)
       }
     }
-  }, [])
+  }, [routeKey])
 
   useEffect(() => {
     if (!menuOpen) return
@@ -88,6 +91,20 @@ export function Header({ brandName }: HeaderProps) {
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [menuOpen])
+
+  const handleSectionClick = (
+    event: MouseEvent<HTMLAnchorElement>,
+    sectionId: HomeSectionId,
+    closeMenu = false,
+  ) => {
+    if (closeMenu) {
+      setMenuOpen(false)
+    }
+    if (onNavigateSection && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+      event.preventDefault()
+      onNavigateSection(sectionId)
+    }
+  }
 
   const isDark = tone === 'dark'
   const brandColorClass = isDark
@@ -109,6 +126,7 @@ export function Header({ brandName }: HeaderProps) {
       <div className="layout-frame flex items-center justify-between gap-4 py-[clamp(1.25rem,2.5svh,2rem)]">
         <a
           href="#hero"
+          onClick={(event) => handleSectionClick(event, 'hero', true)}
           className={`text-base font-medium tracking-tight opacity-100 transition-colors duration-[var(--duration-state)] focus-visible:outline-2 focus-visible:outline-offset-4 sm:text-[17px] ${brandColorClass}`}
         >
           {brandName}
@@ -122,6 +140,7 @@ export function Header({ brandName }: HeaderProps) {
             <a
               key={item.href}
               href={item.href}
+              onClick={(event) => handleSectionClick(event, item.sectionId)}
               className={`text-sm font-medium opacity-100 transition-colors duration-[var(--duration-state)] focus-visible:outline-2 focus-visible:outline-offset-4 ${linkColorClass}`}
             >
               {item.label}
@@ -158,7 +177,7 @@ export function Header({ brandName }: HeaderProps) {
               <a
                 key={item.href}
                 href={item.href}
-                onClick={() => setMenuOpen(false)}
+                onClick={(event) => handleSectionClick(event, item.sectionId, true)}
                 className={`rounded-xl px-3 py-2.5 text-sm font-medium opacity-100 transition-colors duration-[var(--duration-state)] focus-visible:outline-2 focus-visible:outline-offset-2 ${
                   isDark
                     ? 'text-on-lab-surface hover:bg-[#173532] hover:text-hero-ink focus-visible:outline-lab-accent'
