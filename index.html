@@ -2,13 +2,34 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Jialiang Xie" />
+    <meta name="theme-color" content="#173532" />
     <meta
       name="description"
       content="Jialiang Xie — Computer Science and Physics undergraduate at the University of British Columbia exploring robotics, computational physics, quantum mechanics, and physical AI."
     />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Jialiang Xie — Computer Science &amp; Physics" />
+    <meta
+      property="og:description"
+      content="Computer Science and Physics undergraduate at the University of British Columbia exploring robotics, computational physics, quantum mechanics, and physical AI."
+    />
     <title>Jialiang Xie — Computer Science &amp; Physics</title>
+    <script>
+      (() => {
+        try {
+          const saved = localStorage.getItem('theme');
+          const dark =
+            saved === 'dark' ||
+            (saved !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.classList.toggle('dark', dark);
+          document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+          document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+        } catch {}
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

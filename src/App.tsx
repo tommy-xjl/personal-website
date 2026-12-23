@@ -9,6 +9,15 @@ import { ProjectDetailPage } from './pages/ProjectDetailPage'
 import { useHashRoute } from './router/hashRouter'
 
 const BASE_TITLE = `${PROFILE.displayName} — Computer Science & Physics`
+const BASE_DESCRIPTION =
+  'Jialiang Xie — Computer Science and Physics undergraduate at the University of British Columbia exploring robotics, computational physics, quantum mechanics, and physical AI.'
+
+function updateMetaDescription(content: string): void {
+  const tag = document.querySelector<HTMLMetaElement>('meta[name="description"]')
+  if (tag) {
+    tag.content = content
+  }
+}
 
 function App() {
   const { route, routeKey, navigateTo, navigateToSection } = useHashRoute()
@@ -18,13 +27,16 @@ function App() {
   useEffect(() => {
     if (route.type === 'home') {
       document.title = BASE_TITLE
+      updateMetaDescription(BASE_DESCRIPTION)
       return
     }
 
     if (route.type === 'project' && activeProject) {
       document.title = `${activeProject.title} — ${PROFILE.displayName}`
+      updateMetaDescription(activeProject.summary)
     } else {
       document.title = `Page Not Found — ${PROFILE.displayName}`
+      updateMetaDescription(BASE_DESCRIPTION)
     }
 
     window.scrollTo({ top: 0, behavior: 'auto' })
